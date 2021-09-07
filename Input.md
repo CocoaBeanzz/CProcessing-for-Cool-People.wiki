@@ -333,11 +333,50 @@ void update(void)
 * [CP_Input_MouseReleased](Input/#CP_Input_MouseReleased)
 * [CP_Input_MouseTriggered](Input/#CP_Input_MouseTriggered)
 								
-# CP_Input_MouseMoved					
-# CP_Input_MouseClicked								
+# CP_Input_MouseMoved	
+This function returns TRUE if the mouse was moved since the last frame. Returns FALSE otherwise.
+
+## Function
+```C
+CP_BOOL CP_Input_MouseMoved(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+This function returns a [CP_BOOL](Types/#CP_BOOL).
+
+## Example
+```C
+void update(void)
+{
+	if (CP_Input_MouseMoved())
+	{
+		CP_Graphics_ClearBackground(CP_Color_Create(0, 255, 0, 255));
+	}
+	else {
+		CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 255, 255));
+	}
+}
+```
+
+## Related
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
+				
+# CP_Input_MouseClicked		
+This function returns TRUE if the left mouse button was released this frame. Returns FALSE otherwise.
+
+## Function
+```C
+CP_Bool CP_Input_MouseClicked(void);
+```
+
+						
 # CP_Input_MouseDoubleClicked					
 # CP_Input_MouseDragged		
-This function returns TRUE if the mouse button is being held while the mouse is also moved. Returns false otherwise.
+This function returns TRUE if the mouse button is being held while the mouse is also moved. Returns FALSE otherwise.
 
 ## Function
 ```C

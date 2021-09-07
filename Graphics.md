@@ -1,4 +1,4 @@
-***PARTIAL***
+***COMPLETE***
 
 This section contains all functions relating to CP_Graphics
 
@@ -21,6 +21,34 @@ This section contains all functions relating to CP_Graphics
 * [CP_Graphics_EndShape](#CP_Graphics_EndShape)
 
 # CP_Graphics_ClearBackground
+This function clears anything previously drawn to the screen and sets the entire screen to the provided color. Typically, you will use this at the beginning of any update loop to set a background color.
+
+## Function
+```C
+void CP_Graphics_ClearBackground(CP_Color color);
+```
+
+### Parameters
+* color - (CP_Color) The color that will be used to clear the screen.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+void update()
+{
+	// Create the color green
+	CP_Color myColor = CP_Color_Create(0, 255, 0, 255);
+	
+	// Set the background color to green
+	CP_Graphics_ClearBackground(myColor);
+}
+```
+
+## Related
+* [CP_Color_Create](Color/#CP_Color_Create)
+
 # CP_Graphics_DrawPoint
 This function draws a point at a given position. The color of the point is specified with the function [CP_Settings_Fill](Settings/#CP_Settings_Fill). There is no stroke option for a point.
 

@@ -1,4 +1,4 @@
-***PARTIAL***
+***COMPLETE***
 
 This section contains all functions relating to CP_Color
 
@@ -12,7 +12,7 @@ This section contains all functions relating to CP_Color
 * [CP_ColorHSL_FromColor](#CP_ColorHSL_FromColor)
 
 # CP_Color_Create
-Create a [CP_Color](Types/#CP_Color) from given red, green, blue, and alpha values. The input values must be in the range of 0 to 255.  **CP_Color_Create()*** can be used to create a variable or used to pass a [CP_Color](Types/#CP_Color) directly as a function parameter.
+Create a [CP_Color](Types/#CP_Color) from given red, green, blue, and alpha values. The input values must be in the range of 0 to 255.  **CP_Color_Create()** can be used to create a variable or used to pass a [CP_Color](Types/#CP_Color) directly as a function parameter.
 
 ## Function
 ```C
@@ -57,6 +57,30 @@ void init()
 
 
 # CP_Color_CreateHex
+Create a [CP_Color](Types/#CP_Color) from a hex value. The hex value will be interpreted in this format: 0xRRGGBBAA, where the bytes marked R become the red value, those marked G become the green value, those marked B become the blue value, and those marked A become the alpha value.  **CP_Color_CreateHex()** can be used to create a variable or used to pass a [CP_Color](Types/#CP_Color) directly as a function parameter.
+
+## Function
+```C
+CP_Color CP_Color_CreateHex(int hexCode);
+```
+
+### Parameters
+* hexCode - (int) the hex code to be interpreted
+
+### Return
+This function returns a [CP_Color](Types/#CP_Color) type.
+
+## Example
+```C
+CP_Color red = CP_Color_CreateHex(0xFF0000FF);
+CP_Color green = CP_Color_CreateHex(0x00FF00FF);
+CP_Color blue = CP_Color_CreateHex(0x0000FFFF);
+CP_Color white = CP_Color_CreateHex(0xFFFFFFFF);
+```
+
+## Related
+* [CP_Color_Create](Color/#CP_Color_Create)
+
 # CP_Color_Lerp
 Linearly interpolate (lerp) between two given [CP_Color](Types/#CP_Color) inputs using an interpolation factor from 0.0 to 1.0. Returns the newly computed color.
 

@@ -1,4 +1,4 @@
-***PARTIAL***
+***COMPLETE***
 
 Here you'll find the documentation for all of the Engine functions.
 
@@ -178,7 +178,7 @@ int main(void)
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 
 # CP_Engine_SetNextGameStateForced()
-This sets the next state for the program to enter. This will call the shutdown function of the current state if own exists. Calling **CP_Engine_SetNextGameStateForced()** allows you to reset your current game state, while [CP_Engine_SetNextGameStateForced](#CP_Engine_SetNextGameStateForced) with the current game state will not.
+This sets the next state for the program to enter. This will call the shutdown function of the current state if own exists. Calling **CP_Engine_SetNextGameStateForced()** allows you to reset your current game state, while [CP_Engine_SetNextGameState](#CP_Engine_SetNextGameState) with the current game state will not.
 
 ## Function
 ```C
@@ -239,4 +239,60 @@ int main(void)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Engine_SetPreUpdateFunction()
+This sets a function which will be called immediately before the current state's update function. This function is independent of the game state: it will continue to be called even if the game state is changed. 
+
+## Function
+```C
+void CP_Engine_SetPreUpdateFunction(FunctionPtr function);
+```
+
+### Parameters
+* function = (FunctionPtr) The name of the function to be called before the update.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+void preUpdate()
+{
+	// Change the fill color
+	CP_Settings_Fill(CP_Color_Create(187, 24, 211, 255));
+}
+
+CP_Engine_SetPreUpdateFunction(preUpdate);
+```
+
+## Related
+* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
+* [CP_Settings_SetPostUpdateFunction](Settings/#CP_Settings_SetPostUpdateFunction)
+
+
 # CP_Engine_SetPostUpdateFunction()
+This sets a function which will be called immediately after the current state's update function. This function is independent of the game state: it will continue to be called even if the game state is changed. 
+
+## Function
+```C
+void CP_Engine_SetPostUpdateFunction(FunctionPtr function);
+```
+
+### Parameters
+* function = (FunctionPtr) The name of the function to be called after the update.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+void postUpdate()
+{
+	// Change the fill color
+	CP_Settings_Fill(CP_Color_Create(187, 24, 211, 255));
+}
+
+CP_Engine_SetPostUpdateFunction(postUpdate);
+```
+
+## Related
+* [CP_Settings_Fill](Settings/#CP_Settings_Fill)
+* [CP_Settings_SetPreUpdateFunction](Settings/#CP_Settings_SetPreUpdateFunction)

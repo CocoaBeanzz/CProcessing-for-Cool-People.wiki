@@ -1,4 +1,4 @@
-***PARTIAL***
+***COMPLETE***
 
 This section contains all functions relating to CP_Image
 
@@ -440,6 +440,126 @@ void shutdown()
 * [CP_Image_Draw](Image/#CP_Image_Draw)
 * [CP_Image_Free](Image/#CP_Image_Free)
 
-# CP_Image_Screenshot					
-# CP_Image_GetPixelData			
+# CP_Image_Screenshot	
+This function will capture an area of the screen and return it as a CP_Image.
+
+## Function
+```C
+CP_Image CP_Image_Screenshot(int x, int y, int w, int h);
+```
+
+### Parameters
+* x - (int) The X coordinate of the top left corner of the screen area to be captured.
+* y - (int) The Y coordinate of the top left corner of the screen area to be captured.
+* w - (int) The width of the screen area to be captured.
+* h - (int) The height of the screen area to be captured.
+
+### Return
+* [CP_Image](Types/#CP_Image) - This function returns a new [CP_Image](Types/#CP_Image)
+
+## Example
+```C
+int windowWidth = CP_System_GetWindowWidth();
+int windowHeight = CP_System_GetWindowHeight();
+
+// Take a screenshot of the entire window
+CP_Image screenshot = CP_Image_Screenshot(0, 0, windowWidth, windowHeight);
+```
+
+## Related
+* [CP_System_GetWindowWidth](System/#GetWindowWidth)
+* [CP_System_GetWindowHeight](System/#GetWindowHeight)
+				
+# CP_Image_GetPixelData	
+This function allows you to get an array of CP_Color variables that correspond to the pixels in a CP_Image. The array is created by CP_Image_GetPixelData and its length will be the same as the number of pixels in the image (in other words, the image width times the image height).
+
+## Function
+```C
+void CP_Image_GetPixelData(CP_Image img, CP_Color* pixelDataOutput);
+```
+
+### Parameters
+* img - (CP_Image) The image to get the pixel data from.
+* pixelDataOutput - (CP_Color*) This pointer to a CP_Color will be set to the new array.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+CP_Image myImage = CP_Image_Load("./Assets/Tree.png");
+CP_Color* colorArray;
+
+// Get the array of pixels from the image
+CP_Image_GetPixelData(myImage, colorArray);
+
+// Get the size of the array using the image width and height
+int arraySize = CP_Image_GetWidth(myImage) * CP_Image_GetHeight(myImage);
+
+// If any pixel is not transparent, set it to red
+for (int i = 0; i < arraySize; ++i)
+{
+	if (colorArray[i].a > 0)
+	{
+		colorArray[i] = CP_Color_Create(255, 0, 0, 255);
+	}
+}
+
+// Update the image with the altered pixels
+CP_Image_UpdatePixelData(myImage, colorArray);
+```
+
+## Related
+* [CP_Image](Types/#CP_Image)
+* [CP_Color](Types/#CP_Color)
+* [CP_Image_Load](Image/#CP_Image_Load)
+* [CP_Image_GetWidth](Image/#CP_Image_GetWidth)
+* [CP_Image_GetHeight](Image/#CP_Image_GetHeight)
+* [CP_Image_UpdatePixelData](Image/#CP_Image_UpdatePixelData)
+
 # CP_Image_UpdatePixelData
+This function will replace the current pixel data in the image with the data in the array which is passed into the function. Make sure the array is at least as big as the number of pixels in the image! 
+
+## Function
+```C
+void CP_Image_UpdatePixelData(CP_Image img, CP_Color* pixelDataInput);
+```
+
+### Parameters
+* img - (CP_Image) The image to copy the pixel data into.
+* pixelDataInput - (CP_Color*) A CP_Color array that will be used to change the image pixels.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+CP_Image myImage = CP_Image_Load("./Assets/Tree.png");
+CP_Color* colorArray;
+
+// Get the array of pixels from the image
+CP_Image_GetPixelData(myImage, colorArray);
+
+// Get the size of the array using the image width and height
+int arraySize = CP_Image_GetWidth(myImage) * CP_Image_GetHeight(myImage);
+
+// If any pixel is not transparent, set it to red
+for (int i = 0; i < arraySize; ++i)
+{
+	if (colorArray[i].a > 0)
+	{
+		colorArray[i] = CP_Color_Create(255, 0, 0, 255);
+	}
+}
+
+// Update the image with the altered pixels
+CP_Image_UpdatePixelData(myImage, colorArray);
+```
+
+## Related
+* [CP_Image](Types/#CP_Image)
+* [CP_Color](Types/#CP_Color)
+* [CP_Image_Load](Image/#CP_Image_Load)
+* [CP_Image_GetWidth](Image/#CP_Image_GetWidth)
+* [CP_Image_GetHeight](Image/#CP_Image_GetHeight)
+* [CP_Image_GetPixelData](Image/#CP_Image_GetPixelData)
