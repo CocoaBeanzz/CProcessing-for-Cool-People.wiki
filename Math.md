@@ -1,4 +1,4 @@
-***PARTIAL***
+***COMPLETE***
 
 This section contains all functions relating to CP_Math
 
@@ -269,7 +269,37 @@ void square_update()
 * [CP_Random_RangeFloat](Random/#CP_Random_RangeFloat)
 * [CP_Font_DrawTextBox](Font/#CP_Font_DrawTextBox)
 
-# CP_Math_Distance			
+# CP_Math_Distance
+This function returns the distance between two points.
+
+## Function
+```C
+float CP_Math_Distance(float x1, float y1, float x2, float y2);
+```
+
+### Parameters
+* x1 - (float) The X coordinate of the first point.
+* y1 - (float) The Y coordinate of the first point.
+* x2 - (float) The X coordinate of the second point.
+* y2 - (float) The Y coordinate of the second point.
+
+### Return
+float
+
+## Example
+```C
+float startPointX = 20.0;
+float startPointY = 350.0;
+float endPointX = CP_Input_GetMouseX();
+float endPointY = CP_Input_GetMouseY();
+
+float distance = CP_Math_Distance(startPointX, startPointY, endPointX, endPointY);
+```
+
+## Related
+* [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
+* [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
+
 # CP_Math_Degrees
 Takes an input number of radians as a float, then returns it converted to degrees as a float
 

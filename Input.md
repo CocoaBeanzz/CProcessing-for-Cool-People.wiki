@@ -373,18 +373,81 @@ This function returns TRUE if the left mouse button was released this frame. Ret
 CP_Bool CP_Input_MouseClicked(void);
 ```
 
+### Parameters
+This function has no parameters.
+
+### Return
+This function returns a [CP_BOOL](Types/#CP_BOOL).
+
+## Example
+```C
+CP_Color bgColor = CP_Color_Create(0, 255, 0, 255);
+
+void update(void)
+{
+  // Get a random color for the background when the mouse is clicked
+  if (CP_Input_MouseClicked())
+  {
+    bgColor = CP_Color_Create(CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), 255);
+  }
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Random_RangeInt](Random/#CP_Random_RangeInt)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 						
-# CP_Input_MouseDoubleClicked					
-# CP_Input_MouseDragged		
-This function returns TRUE if the mouse button is being held while the mouse is also moved. Returns FALSE otherwise.
+# CP_Input_MouseDoubleClicked	
+This function returns TRUE if the left mouse button has been double-clicked. Returns FALSE otherwise.
 
 ## Function
 ```C
-CP_Input_MouseDragged(CP_Mouse button);
+CP_Bool CP_Input_MouseDoubleClicked(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+This function returns a [CP_BOOL](Types/#CP_BOOL).
+
+## Example
+```C
+CP_Color bgColor = CP_Color_Create(0, 255, 0, 255);
+
+void update(void)
+{
+  // Get a random color for the background when the mouse is double-clicked
+  if (CP_Input_MouseDoubleClicked())
+  {
+    bgColor = CP_Color_Create(CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), 255);
+  }
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Random_RangeInt](Random/#CP_Random_RangeInt)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
+# CP_Input_MouseDragged		
+This function returns TRUE if the specified mouse button is being held while the mouse is also moved. Returns FALSE otherwise.
+
+## Function
+```C
+CP_Bool CP_Input_MouseDragged(CP_Mouse button);
 ```
 
 ### Parameters
 * button - [CP_MOUSE](Types/#CP_MOUSE) The mouse button being checked.
+
+### Return
+This function returns a [CP_BOOL](Types/#CP_BOOL).
 
 ## Example
 ```C
@@ -411,20 +474,51 @@ void update(void)
 
 ## Related
 * [CP_MOUSE](Types/#CP_MOUSE)
-* [CP_Input_MouseTriggered](Input/#CP_Input_MouseTriggered)
-* [CP_Input_MouseReleased](Input/#CP_Input_MouseReleased)
-* [CP_Input_MouseDown](Input/#CP_Input_MouseDown)
-* [CP_Input_MouseMoved](Input/#CP_Input_MouseMoved)
-* [CP_Input_MouseClicked](Input/#CP_Input_MouseClicked)
-* [CP_Input_MouseDoubleClicked](Input/#CP_Input_MouseDoubleClicked)
-* [CP_Input_MouseWheel](Input/#CP_Input_MouseWheel)
 * [CP_Settings_Background](Settings/#CP_Settings_Background)
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
 * [CP_System_GetWindowHeight](System/#CP_System_GetWindowHeight)
 						
-# CP_Input_MouseWheel									
+# CP_Input_MouseWheel	
+Returns the change in y position of the mouse wheel for the frame.
+
+## Function
+```C
+float CP_Input_MouseWheel(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+float
+
+## Example
+```C
+float prevMouseWheel = 0.0f;
+CP_Color bgColor = CP_Color_Create(62, 157, 189, 255);
+
+void update(void)
+{
+  float newMouseWheel = CP_Input_MouseWheel();
+  if (newMouseWheel > prevMouseWheel)
+  {
+    bgColor.a += 1;
+  }
+  else if (newMouseWheel < prevMouseWheel)
+  {
+    bgColor.a -= 1;
+  }
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
 # CP_Input_GetMouseX
 This function returns the current horizontal coordinate of the mouse. This will track the position of the mouse anywhere on the screen, even if the window is in the background.
 
@@ -543,8 +637,48 @@ void draw()
 * [CP_Input_GetMousePreviousX](Input/#CP_Input_GetMousePreviousX)
 * [CP_Graphics_DrawLine](Graphics/#CP_Graphics_DrawLine)
 				
-# CP_Input_GetMouseDeltaX							
-# CP_Input_GetMouseDeltaY							
+# CP_Input_GetMouseDeltaX		
+This function returns the difference between the mouse's horizontal coordinate on the previous frame and on this frame.
+
+## Function
+```C
+float CP_Input_GetMouseDeltaX(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+float
+
+## Example
+```C
+float horizontalChange = CP_Input_GetMouseDeltaX();
+```
+
+## Related
+
+# CP_Input_GetMouseDeltaY		
+This function returns the difference between the mouse's vertical coordinate on the previous frame and on this frame.
+
+## Function
+```C
+float CP_Input_GetMouseDeltaY(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+float
+
+## Example
+```C
+float verticalChange = CP_Input_GetMouseDeltaY();
+```
+
+## Related					
+
 # CP_Input_GetMouseWorldX
 The function **CP_Input_GetMouseWorldX()** always returns the current horizontal coordinate of the mouse in world space. This means that the mouse position will be translated by any transformation functions called ([CP_Settings_Translate](Settings/#CP_Settings_Translate), [CP_Settings_Scale](Settings/#CP_Settings_Scale), [CP_Settings_Rotate](Settings/#CP_Settings_Rotate)). This will track the position of the mouse anywhere on the screen, even if the window is in the background.
 
