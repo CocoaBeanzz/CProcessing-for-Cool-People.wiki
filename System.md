@@ -1,4 +1,4 @@
-***PARTIAL***
+***COMPLETE***
 
 This section contains all functions relating to CP_System
 
@@ -53,6 +53,32 @@ void init()
 * [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_System_SetWindowPosition 
+This function sets the position of the application window within the user's monitor screen. The top-left corner of the window will be set to the position provided. Note: the position (0, 0) is at the top left of the monitor screen.
+
+## Function
+```C
+void CP_System_SetWindowPosition(int x, int y);
+```
+
+### Parameters
+* x - (int) The X coordinate of the window's top-left corner.
+* y - (int) The Y coordinate of the window's top-left corner.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+void init()
+{
+  // Set the window position to be 100 pixels from the top of the screen
+  // and 200 pixels from the left edge of the screen
+  CP_System_SetWindowPosition(200, 100);
+}
+```
+
+## Related
+
 # CP_System_Fullscreen
 This function sets the window to fullscreen. It will automatically sets the window's pixel width and height to the monitor's width and height. Use [CP_System_FullscreenAdvanced](#CP_System_FullscreenAdvanced) to specify a pixel width and height for the fullscreen window.
 
@@ -207,7 +233,59 @@ void update()
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
 
 # CP_System_GetDisplayWidth  
+Gets the width of the user's monitor in pixels.
+
+## Function
+```C
+int CP_System_GetDisplayWidth(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+int
+
+## Example
+```C
+void init()
+{
+  // Set the window size to the same size as the screen
+  CP_System_SetWindowSize(CP_System_GetDisplayWidth(), CP_System_GetDisplayHeight());
+}
+```
+
+## Related
+* [CP_System_SetWindowSize](System/#CP_System_SetWindowSize)
+* [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
+
 # CP_System_GetDisplayHeight 
+Gets the height of the user's monitor in pixels.
+
+## Function
+```C
+int CP_System_GetDisplayHeight(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+int
+
+## Example
+```C
+void init()
+{
+  // Set the window size to the same size as the screen
+  CP_System_SetWindowSize(CP_System_GetDisplayWidth(), CP_System_GetDisplayHeight());
+}
+```
+
+## Related
+* [CP_System_SetWindowSize](System/#CP_System_SetWindowSize)
+* [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
+
 # CP_System_GetWindowHandle
 Returns the window handle (HWND) of the program running. See https://docs.microsoft.com/en-us/windows/win32/apiindex/windows-api-list for windows.h documentation and examples.
 

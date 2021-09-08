@@ -471,7 +471,7 @@ CP_Image screenshot = CP_Image_Screenshot(0, 0, windowWidth, windowHeight);
 * [CP_System_GetWindowHeight](System/#GetWindowHeight)
 				
 # CP_Image_GetPixelData	
-This function allows you to get an array of CP_Color variables that correspond to the pixels in a CP_Image. The array is created by CP_Image_GetPixelData and its length will be the same as the number of pixels in the image (in other words, the image width times the image height).
+This function allows you to get an array of CP_Color variables that correspond to the pixels in a CP_Image. You must create and delete the array yourself, and its length must be the same as the number of pixels in the image (in other words, the image width times the image height).
 
 ## Function
 ```C
@@ -480,33 +480,40 @@ void CP_Image_GetPixelData(CP_Image img, CP_Color* pixelDataOutput);
 
 ### Parameters
 * img - (CP_Image) The image to get the pixel data from.
-* pixelDataOutput - (CP_Color*) This pointer to a CP_Color will be set to the new array.
+* pixelDataOutput - (CP_Color*) This CP_Color array will be filled with the color data from the image.
 
 ### Return
 This function does not return anything.
 
 ## Example
 ```C
+// Load an image
 CP_Image myImage = CP_Image_Load("./Assets/Tree.png");
-CP_Color* colorArray;
-
-// Get the array of pixels from the image
-CP_Image_GetPixelData(myImage, colorArray);
 
 // Get the size of the array using the image width and height
 int arraySize = CP_Image_GetWidth(myImage) * CP_Image_GetHeight(myImage);
 
+// Create the array using the image size and the size of a CP_Color
+CP_Color* colorArray = malloc(arraySize * sizeof(CP_Color));
+
+// Get the array of pixel colors from the image
+CP_Image_GetPixelData(myImage, colorArray);
+
 // If any pixel is not transparent, set it to red
+CP_Color red = CP_Color_Create(255, 0, 0, 255);
 for (int i = 0; i < arraySize; ++i)
 {
 	if (colorArray[i].a > 0)
 	{
-		colorArray[i] = CP_Color_Create(255, 0, 0, 255);
+		colorArray[i] = red;
 	}
 }
 
 // Update the image with the altered pixels
 CP_Image_UpdatePixelData(myImage, colorArray);
+
+// Free the array memory
+free(colorArray);
 ```
 
 ## Related
@@ -534,26 +541,33 @@ This function does not return anything.
 
 ## Example
 ```C
+// Load an image
 CP_Image myImage = CP_Image_Load("./Assets/Tree.png");
-CP_Color* colorArray;
-
-// Get the array of pixels from the image
-CP_Image_GetPixelData(myImage, colorArray);
 
 // Get the size of the array using the image width and height
 int arraySize = CP_Image_GetWidth(myImage) * CP_Image_GetHeight(myImage);
 
+// Create the array using the image size and the size of a CP_Color
+CP_Color* colorArray = malloc(arraySize * sizeof(CP_Color));
+
+// Get the array of pixel colors from the image
+CP_Image_GetPixelData(myImage, colorArray);
+
 // If any pixel is not transparent, set it to red
+CP_Color red = CP_Color_Create(255, 0, 0, 255);
 for (int i = 0; i < arraySize; ++i)
 {
 	if (colorArray[i].a > 0)
 	{
-		colorArray[i] = CP_Color_Create(255, 0, 0, 255);
+		colorArray[i] = red;
 	}
 }
 
 // Update the image with the altered pixels
 CP_Image_UpdatePixelData(myImage, colorArray);
+
+// Free the array memory
+free(colorArray);
 ```
 
 ## Related

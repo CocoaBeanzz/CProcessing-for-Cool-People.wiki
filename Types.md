@@ -95,7 +95,7 @@ Controls how sharp corners are when drawing. Default is CP_LINE_JOINT_BEVEL
 ## Valid Enums
 * CP_LINE_JOINT_ROUND
 * CP_LINE_JOINT_BEVEL
-* CP_LINE_JOINT_MITTER
+* CP_LINE_JOINT_MITER
 
 ## Related
 * [CP_Settings_LineJointMode](Settings/#CP_Settings_LineJointMode)
