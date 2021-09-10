@@ -154,9 +154,9 @@ Controls the math for what happens at the edge of textures.
 Controls the horizontal alignment of text when drawing.
 
 ## Valid Enums
-* CP_TEXT_ALIGN_H_LEFT
-* CP_TEXT_ALIGN_H_CENTER
-* CP_TEXT_ALIGN_H_RIGHT
+* CP_TEXT_ALIGN_H_LEFT - Aligns it so the starting point is to the left of the text and grows towards the right.
+* CP_TEXT_ALIGN_H_CENTER - Aligns it so the starting point is the center of the text and it grows outward.
+* CP_TEXT_ALIGN_H_RIGHT - Aligns it so the starting point is to the right of the text and grows towards the left.
 
 ## Related
 * [CP_Settings_TextAlignment](Settings/#CP_Settings_TextAlignment)
@@ -165,10 +165,10 @@ Controls the horizontal alignment of text when drawing.
 Controls the vertical alignment of text when drawing.
 
 ## Valid Enums
-* CP_TEXT_ALIGN_V_TOP
-* CP_TEXT_ALIGN_V_MIDDLE
-* CP_TEXT_ALIGN_V_BOTTOM
-* CP_TEXT_ALIGN_V_BASELINE
+* CP_TEXT_ALIGN_V_TOP - Aligns it so that the starting point is above the tallest letter in the text.
+* CP_TEXT_ALIGN_V_MIDDLE - Aligns it so the starting point is in the center (vertically) of the text.
+* CP_TEXT_ALIGN_V_BOTTOM - Aligns it so that the starting point is below the lowest letter in the text, including tails (such as lower-case g).
+* CP_TEXT_ALIGN_V_BASELINE - Aligns it so that the starting point is below the letters in the text, excluding tails.
 
 ## Related
 * [CP_Settings_TextAlignment](Settings/#CP_Settings_TextAlignment)
