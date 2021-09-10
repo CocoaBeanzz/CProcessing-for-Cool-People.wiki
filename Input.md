@@ -745,19 +745,449 @@ void draw()
 * [CP_Settings_Translate](Settings/#CP_Settings_Translate)
 * [CP_Graphics_DrawLine](Graphics/#CP_Graphics_DrawLine)
 							
-# CP_Input_GamepadTriggered						
+# CP_Input_GamepadTriggered	
+This function returns TRUE when the specified gamepad button has been pressed on this frame but was not pressed on the previous frame. Returns FALSE otherwise.
+
+## Function
+```C
+CP_BOOL CP_Input_GamepadTriggered(CP_GAMEPAD button);
+```
+
+### Parameters
+* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
+
+### Return
+[CP_BOOL](Types/#CP_BOOL)
+
+## Example
+```C
+void update()
+{
+  CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
+  
+  if (CP_Input_GamepadTriggered(GAMEPAD_A))
+    bgColor = CP_Color_Create(0, 0, 255, 255);
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color](Types/#CP_Color)
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
+
 # CP_Input_GamepadTriggeredAdvanced		
-# CP_Input_GamepadReleased						
-# CP_Input_GamepadReleasedAdvanced		
-# CP_Input_GamepadDown								
+Allows you to specify the index for a specific gamepad to check. This index should be from 0 to 3 (indexes outside this range will cause the function to return FALSE). The behavior is otherwise the same as [CP_Input_GamepadTriggered](Input/#CP_Input_GamepadTriggered).
+
+## Function
+```C
+CP_BOOL CP_Input_GamepadTriggeredAdvanced(CP_GAMEPAD button, int gamepadIndex);
+```
+
+### Parameters
+* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
+* gamepadIndex - (int) The index of the gamepad to check.
+
+### Return
+[CP_BOOL](Types/#CP_BOOL)
+
+## Example
+```C
+void update()
+{
+  CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
+  
+  if (CP_Input_GamepadTriggeredAdvanced(GAMEPAD_A, 0))
+    bgColor = CP_Color_Create(0, 0, 255, 255);
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color](Types/#CP_Color)
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
+# CP_Input_GamepadReleased		
+This function returns TRUE when the specified button was pressed on the previous frame and is not pressed on this frame. Returns FALSE otherwise.
+
+## Function
+```C
+CP_BOOL CP_Input_GamepadReleased(CP_GAMEPAD button);
+```
+
+### Parameters
+* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
+
+### Return
+[CP_BOOL](Types/#CP_BOOL)
+
+## Example
+```C
+CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
+
+void update()
+{  
+  if (CP_Input_GamepadTriggered(GAMEPAD_X))
+    bgColor = CP_Color_Create(0, 0, 255, 255);
+  else if (CP_Input_GamepadReleased(GAMEPAD_X))
+    bgColor = CP_Color_Create(0, 255, 0, 255);
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color](Types/#CP_Color)
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Input_GamepadTriggered](Input/#CP_Input_GamepadTriggered)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+		
+# CP_Input_GamepadReleasedAdvanced	
+Allows you to specify the index for a specific gamepad to check. This index should be from 0 to 3 (indexes outside this range will cause the function to return FALSE). The behavior is otherwise the same as [CP_Input_GamepadReleased](Input/#CP_Input_GamepadReleased).
+
+## Function
+```C
+CP_BOOL CP_Input_GamepadReleasedAdvanced(CP_GAMEPAD button, int gamepadIndex);
+```
+
+### Parameters
+* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
+* gamepadIndex - (int) The index of the gamepad to check.
+
+### Return
+[CP_BOOL](Types/#CP_BOOL)
+
+## Example
+```C
+CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
+
+void update()
+{  
+  if (CP_Input_GamepadTriggeredAdvanced(GAMEPAD_X, 1))
+    bgColor = CP_Color_Create(0, 0, 255, 255);
+  else if (CP_Input_GamepadReleasedAdvanced(GAMEPAD_X, 1))
+    bgColor = CP_Color_Create(0, 255, 0, 255);
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color](Types/#CP_Color)
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Input_GamepadTriggeredAdvanced](Input/#CP_Input_GamepadTriggeredAdvanced)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
+# CP_Input_GamepadDown					
+This function returns TRUE when the specified gamepad button is pressed. It will continue to return TRUE as long as the button is held down. Returns FALSE otherwise.
+
+## Function
+```C
+CP_BOOL CP_Input_GamepadDown(CP_GAMEPAD button);
+```
+
+### Parameters
+* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
+
+### Return
+[CP_BOOL](Types/#CP_BOOL)
+
+## Example
+```C
+void update()
+{
+  CP_Color bgColor;
+  if (CP_Input_GamepadDown(GAMEPAD_A))
+    bgColor = CP_Color_Create(18, 104, 107, 255);
+  else
+    bgColor = CP_Color_Create(166, 235, 237, 255);
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color](Types/#CP_Color)
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
 # CP_Input_GamepadDownAdvanced				
+Allows you to specify the index for a specific gamepad to check. This index should be from 0 to 3 (indexes outside this range will cause the function to return FALSE). The behavior is otherwise the same as [CP_Input_GamepadDown](Input/#CP_Input_GamepadDown).
+
+## Function
+```C
+CP_BOOL CP_Input_GamepadDownAdvanced(CP_GAMEPAD button, int gamepadIndex);
+```
+
+### Parameters
+* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
+* gamepadIndex - (int) The index of the gamepad to check.
+
+### Return
+[CP_BOOL](Types/#CP_BOOL)
+
+## Example
+```C
+void update()
+{
+  CP_Color bgColor;
+  if (CP_Input_GamepadDownAdvanced(GAMEPAD_A, 2))
+    bgColor = CP_Color_Create(18, 104, 107, 255);
+  else
+    bgColor = CP_Color_Create(166, 235, 237, 255);
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color](Types/#CP_Color)
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
 # CP_Input_GamepadRightTrigger				
+Returns the current value from the gamepad's right trigger.
+
+## Function
+```C
+float CP_Input_GamepadRightTrigger(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+float
+
+## Example
+```C
+
+```
+
+## Related
+
 # CP_Input_GamepadRightTriggerAdvanced
+Allows you to specify the index for a specific gamepad to check. This index should be from 0 to 3 (indexes outside this range will cause the function to return 0). The behavior is otherwise the same as [CP_Input_GamepadRightTrigger](Input/#CP_Input_GamepadRightTrigger).
+
+## Function
+```C
+float CP_Input_GamepadRightTriggerAdvanced(int gamepadIndex);
+```
+
+### Parameters
+* button - (int) The index of the gamepad you want to check.
+
+### Return
+float
+
+## Example
+```C
+
+```
+
+## Related
+
 # CP_Input_GamepadLeftTrigger					
+Returns the current value from the gamepad's left trigger.
+
+## Function
+```C
+float CP_Input_GamepadLeftTrigger(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+float
+
+## Example
+```C
+
+```
+
+## Related
+
 # CP_Input_GamepadLeftTriggerAdvanced	
-# CP_Input_GamepadRightStick					
+Allows you to specify the index for a specific gamepad to check. This index should be from 0 to 3 (indexes outside this range will cause the function to return 0). The behavior is otherwise the same as [CP_Input_GamepadLeftTrigger](Input/#CP_Input_GamepadLeftTrigger).
+
+## Function
+```C
+float CP_Input_GamepadLeftTriggerAdvanced(int gamepadIndex);
+```
+
+### Parameters
+* button - (int) The index of the gamepad you want to check.
+
+### Return
+float
+
+## Example
+```C
+
+```
+
+## Related
+
+# CP_Input_GamepadRightStick		
+Returns a [CP_Vector](Types/#CP_Vector) with the current X and Y position values from the gamepad's right stick.
+
+## Function
+```C
+CP_Vector CP_Input_GamepadRightStick(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+[CP_Vector](Types/#CP_Vector)
+
+## Example
+```C
+
+```
+
+## Related
+
 # CP_Input_GamepadRightStickAdvanced	
+Allows you to specify the index for a specific gamepad to check. This index should be from 0 to 3 (indexes outside this range will cause the function to return zeroes). The behavior is otherwise the same as [CP_Input_GamepadRightStick](Input/#CP_Input_GamepadRightStick).
+
+## Function
+```C
+CP_Vector CP_Input_GamepadRightStickAdvanced(int gamepadIndex);
+```
+
+### Parameters
+* button - (int) The index of the gamepad you want to check.
+
+### Return
+float
+
+## Example
+```C
+
+```
+
+## Related
+
 # CP_Input_GamepadLeftStick						
+Returns a [CP_Vector](Types/#CP_Vector) with the current X and Y position values from the gamepad's left stick.
+
+## Function
+```C
+CP_Vector CP_Input_GamepadLeftStick(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+[CP_Vector](Types/#CP_Vector)
+
+## Example
+```C
+
+```
+
+## Related
+
 # CP_Input_GamepadLeftStickAdvanced		
-# CP_Input_GamepadConnected						
+Allows you to specify the index for a specific gamepad to check. This index should be from 0 to 3 (indexes outside this range will cause the function to return zeroes). The behavior is otherwise the same as [CP_Input_GamepadLeftStick](Input/#CP_Input_GamepadLeftStick).
+
+## Function
+```C
+CP_Vector CP_Input_GamepadLeftStickAdvanced(int gamepadIndex);
+```
+
+### Parameters
+* button - (int) The index of the gamepad you want to check.
+
+### Return
+float
+
+## Example
+```C
+
+```
+
+## Related
+
+# CP_Input_GamepadConnected				
+Returns TRUE if there is a gamepad connected, and FALSE if there is not.
+
+## Function
+```C
+CP_BOOL CP_Input_GamepadConnected(void);
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+[CP_BOOL](Types/#CP_BOOL)
+
+## Example
+```C
+void update()
+{
+  CP_Color bgColor;
+  if (CP_Input_GamepadConnected() && CP_Input_GamepadDown(GAMEPAD_A))
+    bgColor = CP_Color_Create(18, 104, 107, 255);
+  else if (CP_Input_KeyDown(KEY_A))
+    bgColor = CP_Color_Create(18, 104, 107, 255);
+  else
+    bgColor = CP_Color_Create(166, 235, 237, 255);
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color](Types/#CP_Color)
+* [CP_Input_GamepadDown](Input/#CP_Input_GamepadDown)
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Input_KeyDown](Input/#CP_Input_KeyDown)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
 # CP_Input_GamepadConnectedAdvanced		
+Returns TRUE if there is a gamepad connected at the specified index, and FALSE if there is not.
+
+## Function
+```C
+CP_BOOL CP_Input_GamepadConnectedAdvanced(int gamepadIndex);
+```
+
+### Parameters
+* button - (int) The index of the gamepad you want to check for.
+
+### Return
+[CP_BOOL](Types/#CP_BOOL)
+
+## Example
+```C
+void update()
+{
+  CP_Color bgColor;
+  if (CP_Input_GamepadConnectedAdvanced(0) && CP_Input_GamepadDownAdvanced(GAMEPAD_A, 0))
+    bgColor = CP_Color_Create(18, 104, 107, 255);
+  else if (CP_Input_KeyDown(KEY_A))
+    bgColor = CP_Color_Create(18, 104, 107, 255);
+  else
+    bgColor = CP_Color_Create(166, 235, 237, 255);
+  
+  CP_Graphics_ClearBackground(bgColor);
+}
+```
+
+## Related
+* [CP_Color](Types/#CP_Color)
+* [CP_Input_GamepadDownAdvanced](Input/#CP_Input_GamepadDownAdvanced)
+* [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Input_KeyDown](Input/#CP_Input_KeyDown)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+
