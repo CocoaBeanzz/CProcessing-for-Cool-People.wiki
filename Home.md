@@ -1,6 +1,8 @@
-Welcome to the CProcessing wiki!
+Welcome to the CProcessing documentation wiki!
 
-# Documentation 
+If you have documentation requests or suggestions, or if you find any errors, feel free to submit an issue or a pull request.
+
+# Documentation
 - [Engine](Engine)
 - [System](System)
 - [Settings](Settings)
