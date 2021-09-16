@@ -1,6 +1,4 @@
-***COMPLETE***
-
-This section contains all functions relating to CP_System
+This section contains all System functions.
 
 # Table Of Contents
 * [CP_System_SetWindowSize     ](#CP_System_SetWindowSize)
@@ -30,39 +28,8 @@ void CP_System_SetWindowSize(int new_width, int new_height);
 ```
 
 ### Parameters
-* new_width  - (int) the width to set the window to
-* new_height - (int) the height to set the window to
-
-### Return
-This function does not return anything.
-
-## Example
-```C
-void init() 
-{
-  // Set the window size to a small square
-  CP_System_SetWindowSize(10, 10);
-
-  // Set the background to white
-  CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
-}
-```
-
-## Related
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
-
-# CP_System_SetWindowPosition 
-This function sets the position of the application window within the user's monitor screen. The top-left corner of the window will be set to the position provided. Note: the position (0, 0) is at the top left of the monitor screen.
-
-## Function
-```C
-void CP_System_SetWindowPosition(int x, int y);
-```
-
-### Parameters
-* x - (int) The X coordinate of the window's top-left corner.
-* y - (int) The Y coordinate of the window's top-left corner.
+* new_width (int) - The width to set the window to.
+* new_height (int) - The height to set the window to.
 
 ### Return
 This function does not return anything.
@@ -71,9 +38,40 @@ This function does not return anything.
 ```C
 void init()
 {
-  // Set the window position to be 100 pixels from the top of the screen
-  // and 200 pixels from the left edge of the screen
-  CP_System_SetWindowPosition(200, 100);
+    // Set the window size to a small square
+    CP_System_SetWindowSize(10, 10);
+
+    // Set the background to white
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+}
+```
+
+## Related
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
+
+# CP_System_SetWindowPosition
+This function sets the position of the application window within the user's monitor screen. The top-left corner of the window will be set to the position provided. Note: The position (0, 0) is at the top left of the monitor screen.
+
+## Function
+```C
+void CP_System_SetWindowPosition(int x, int y);
+```
+
+### Parameters
+* x (int) - The X coordinate of the window's top-left corner.
+* y (int) - The Y coordinate of the window's top-left corner.
+
+### Return
+This function does not return anything.
+
+## Example
+```C
+void init()
+{
+    // Set the window position to be 100 pixels from the top of the screen
+    // and 200 pixels from the left edge of the screen
+    CP_System_SetWindowPosition(200, 100);
 }
 ```
 
@@ -95,13 +93,13 @@ This function does not return anything.
 
 ## Example
 ```C
-void init() 
+void init()
 {
-  // Set the window to fill the screen
-  CP_System_Fullscreen();
+    // Set the window to fill the screen
+    CP_System_Fullscreen();
 
-  // Set the background to black
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+    // Set the background to black
+    CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
 }
 ```
 
@@ -110,7 +108,7 @@ void init()
 * [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_System_FullscreenAdvanced
-The function CP_System_FullscreenAdvanced() sets the window to fullscreen like [CP_System_Fullscreen](#CP_System_Fullscreen) but lets you set the pixel aspect ratio of the screen as well. If you try to set the screen to an aspect ratio unsupported by the monitor, it will be set to the closest aspect ratio possible.
+This function sets the window to fullscreen like [CP_System_Fullscreen](#CP_System_Fullscreen) but lets you set the pixel aspect ratio of the screen as well. If you try to set the screen to an aspect ratio unsupported by the monitor, it will be set to the closest aspect ratio possible.
 
 ## Function
 ```C
@@ -118,8 +116,8 @@ void CP_System_FullscreenAdvanced(int targetWidth, int targetHeight);
 ```
 
 ### Parameters
-* targetWidth - (int) The pixel width of the window.
-* targetHeight - (int) The pixel height of the window.
+* targetWidth (int) - The pixel width of the window.
+* targetHeight (int) - The pixel height of the window.
 
 ### Return
 This function does not return anything.
@@ -131,30 +129,30 @@ float x_pos;
 
 void init()
 {
-  // Start the square at the left of the screen
-  x_pos = 0;
+    // Start the square at the left of the screen
+    x_pos = 0;
 
-  // Set the square to draw yellow
-  CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255));
+    // Set the square to draw yellow
+    CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255));
 
-  // Set the window to fullscreen 1280x720
-  CP_System_FullscreenAdvanced(1280, 720);
+    // Set the window to fullscreen 1280x720
+    CP_System_FullscreenAdvanced(1280, 720);
 }
 
 void update()
 {
-  // Set background to black
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+    // Set background to black
+    CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
 
-  // Draw the square
-  CP_Graphics_DrawRect(x_pos, CP_System_GetWindowHeight() / 2.0f, 100, 100);
-  x_pos += 2;
+    // Draw the square
+    CP_Graphics_DrawRect(x_pos, CP_System_GetWindowHeight() / 2.0f, 100, 100);
+    x_pos += 2;
 
-  // If space pressed, reset the state 
-  if (CP_Input_KeyTriggered(KEY_SPACE))
-    CP_Engine_SetNextGameStateForced(init, update, NULL);
-  else if (CP_Input_KeyTriggered(KEY_Q))
-    CP_Engine_Terminate();
+    // If space pressed, reset the state
+    if (CP_Input_KeyTriggered(KEY_SPACE))
+        CP_Engine_SetNextGameStateForced(init, update, NULL);
+    else if (CP_Input_KeyTriggered(KEY_Q))
+        CP_Engine_Terminate();
 }
 ```
 
@@ -180,11 +178,11 @@ int CP_System_GetWindowWidth(void);
 This function has no parameters.
 
 ### Return
-int
+* int - The width of the game window.
 
 ## Example
 ```C
-void update() 
+void update()
 {
     // Clear the background to a blue color
     CP_Graphics_ClearBackground(CP_Color_Create(20, 200, 255, 255));
@@ -212,11 +210,11 @@ int CP_System_GetWindowHeight(void);
 This function has no parameters.
 
 ### Return
-int
+* int - The height of the game window.
 
 ## Example
 ```C
-void update() 
+void update()
 {
     // Clear the background to a blue color
     CP_Graphics_ClearBackground(CP_Color_Create(20, 200, 255, 255));
@@ -232,7 +230,7 @@ void update()
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_System_GetWindowWidth](System/#CP_System_GetWindowWidth)
 
-# CP_System_GetDisplayWidth  
+# CP_System_GetDisplayWidth
 Gets the width of the user's monitor in pixels.
 
 ## Function
@@ -244,14 +242,14 @@ int CP_System_GetDisplayWidth(void);
 This function has no parameters.
 
 ### Return
-int
+* int - The width of the monitor.
 
 ## Example
 ```C
 void init()
 {
-  // Set the window size to the same size as the screen
-  CP_System_SetWindowSize(CP_System_GetDisplayWidth(), CP_System_GetDisplayHeight());
+    // Set the window size to the same size as the screen
+    CP_System_SetWindowSize(CP_System_GetDisplayWidth(), CP_System_GetDisplayHeight());
 }
 ```
 
@@ -259,7 +257,7 @@ void init()
 * [CP_System_SetWindowSize](System/#CP_System_SetWindowSize)
 * [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
 
-# CP_System_GetDisplayHeight 
+# CP_System_GetDisplayHeight
 Gets the height of the user's monitor in pixels.
 
 ## Function
@@ -271,14 +269,14 @@ int CP_System_GetDisplayHeight(void);
 This function has no parameters.
 
 ### Return
-int
+* int - The height of the monitor.
 
 ## Example
 ```C
 void init()
 {
-  // Set the window size to the same size as the screen
-  CP_System_SetWindowSize(CP_System_GetDisplayWidth(), CP_System_GetDisplayHeight());
+    // Set the window size to the same size as the screen
+    CP_System_SetWindowSize(CP_System_GetDisplayWidth(), CP_System_GetDisplayHeight());
 }
 ```
 
@@ -298,7 +296,7 @@ HWND CP_System_GetWindowHandle(void);
 This function has no parameters.
 
 ### Return
-HWND - Windows type that represents the handle to the window.
+* HWND - Windows type that represents the handle to the window.
 
 # CP_System_SetWindowTitle
 Sets the title of the running program.
@@ -309,7 +307,7 @@ void CP_System_SetWindowTitle(const char* title);
 ```
 
 ### Parameters
-* title - (const char*) The string containing the title to change the title bar to.
+* title (const char*) - The string containing the title to change the title bar to.
 
 ### Return
 This function does not return anything.
@@ -318,10 +316,10 @@ This function does not return anything.
 ```C
 void update()
 {
-  // Set the window title to the number of frames that have passed.
-  char buffer[256] = { 0 };
-  sprintf_s(buffer, 256, "%d frames have passed", frameCount);
-  CP_System_SetWindowTitle(buffer);
+    // Set the window title to the number of frames that have passed.
+    char buffer[256] = { 0 };
+    sprintf_s(buffer, 256, "%d frames have passed", frameCount);
+    CP_System_SetWindowTitle(buffer);
 }
 ```
 
@@ -334,7 +332,7 @@ void CP_System_ShowCursor(CP_BOOL show);
 ```
 
 ### Parameters
-* show - (CP_BOOL) True/False for whether the cursor is visible.
+* show (CP_BOOL) - True/False for whether the cursor is visible.
 
 ### Return
 This function does not return anything.
@@ -345,33 +343,33 @@ CP_BOOL cursor = TRUE;
 
 void init()
 {
-  // Set the window to fullscreen
-  CP_System_Fullscreen();
+    // Set the window to fullscreen
+    CP_System_Fullscreen();
 
-  // Show the cursor
-  CP_System_ShowCursor(cursor);
+    // Show the cursor
+    CP_System_ShowCursor(cursor);
 }
 
 void update()
 {
-  // Check if the spacebar is triggered
-  if (CP_Input_KeyTriggered(KEY_SPACE))
-  {
-    // Swap whether the cursor is shown
-    cursor = !cursor;
-    CP_System_ShowCursor(cursor);
-  }
+    // Check if the spacebar is triggered
+    if (CP_Input_KeyTriggered(KEY_SPACE))
+    {
+        // Swap whether the cursor is shown
+        cursor = !cursor;
+        CP_System_ShowCursor(cursor);
+    }
 }
 ```
 
 ## Related
 * [CP_System_Fullscreen](System/#CP_System_Fullscreen)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
-     
-# CP_System_GetFrameCount
-Returns the current frame count.  The frame count starts at 0 when the program launches and increments every frame until the program ends.
 
-Note: the frame count can't be set by the user and isn't reset when changing game states
+# CP_System_GetFrameCount
+Returns the current frame count. The frame count starts at 0 when the program launches and increments every frame until the program ends.
+
+Note: the frame count can't be set by the user and isn't reset when changing game states.
 
 ## Function
 ```C
@@ -382,20 +380,20 @@ int CP_System_GetFrameCount();
 This function has no parameters.
 
 ### Return
-int
+* int - The current frame count.
 
 ## Example
 ```C
-void update(void) 
+void update(void)
 {
     // print the current frame count to the center of the window
     CP_Settings_TextSize(200);
     CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
     CP_Settings_Fill(CP_Color_Create(100, 20, 100, 255));
-    
+
     int currentFrameCount = CP_System_GetFrameCount();
-    
+
     char buffer[16] = { 0 };
     sprintf_s(buffer, _countof(buffer), "%i", currentFrameCount);
     CP_Font_DrawText(buffer, 200, 200);
@@ -421,20 +419,20 @@ float CP_System_GetFrameRate(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The current number of frames per second.
 
 ## Example
 ```C
-void update(void) 
+void update(void)
 {
     // print the current frame rate to the center of the window
     CP_Settings_TextSize(200);
     CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
     CP_Settings_Fill(CP_Color_Create(100, 20, 100, 255));
-    
+
     float currentFrameRate = CP_System_GetFrameRate();
-    
+
     char buffer[16] = { 0 };
     sprintf_s(buffer, _countof(buffer), "%.1f", currentFrameRate );
     CP_Font_DrawText(buffer, 200, 200);
@@ -452,7 +450,7 @@ void update(void)
 # CP_System_SetFrameRate
 Sets the target frame rate (fps) for the application.
 
-The internal frame rate controller manages when each update call happens.  If the processing required to complete one update finishes quickly then the frame rate controller will idle the CPU.  Once the total desired frame time has passed it will then start the next frame.  If the processing required to complete one update takes longer than one frame's worth of time then the next frame will start immediately.
+The internal frame rate controller manages when each update call happens. If the processing required to complete one update finishes quickly then the frame rate controller will idle the CPU. Once the total desired frame time has passed it will then start the next frame. If the processing required to complete one update takes longer than one frame's worth of time then the next frame will start immediately.
 
 ## Function
 ```C
@@ -478,14 +476,14 @@ void init(void)
     CP_Settings_Fill(CP_Color_Create(100, 20, 100, 255));
 }
 
-void update(void) 
+void update(void)
 {
     // clear the screen
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
 
     // print the current frame count to the center of the window
     int currentFrameCount = CP_System_GetFrameCount();
-    
+
     char buffer[16] = { 0 };
     sprintf_s(buffer, _countof(buffer), "%i", currentFrameCount);
     CP_Font_DrawText(buffer, 200, 200);
@@ -502,7 +500,7 @@ void update(void)
 * [CP_Font_DrawText](Font/#CP_Font_DrawText)
 
 # CP_System_GetDt
-Returns the elapsed time from the last frame.  This is very important when making frame independent calculations such as movement or physics.
+Returns the elapsed time (in seconds) from the last frame. This is very important when making frame independent calculations such as movement or physics.
 
 ## Function
 ```C
@@ -513,7 +511,7 @@ float CP_System_GetDt(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The fraction of a second that has passed since the last frame.
 
 ## Example
 ```C
@@ -563,7 +561,7 @@ float CP_System_GetMillis(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The milliseconds that have passed since the program started.
 
 ## Example
 ```C
@@ -575,7 +573,7 @@ void init(void)
     CP_Settings_Fill(CP_Color_Create(100, 20, 100, 255));
 }
 
-void update(void) 
+void update(void)
 {
     // clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
@@ -611,7 +609,7 @@ float CP_System_GetSeconds(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The number of seconds that have passed since the program started.
 
 ## Example
 ```C
@@ -623,7 +621,7 @@ void init(void)
     CP_Settings_Fill(CP_Color_Create(100, 20, 100, 255));
 }
 
-void update(void) 
+void update(void)
 {
     // clear the background
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));

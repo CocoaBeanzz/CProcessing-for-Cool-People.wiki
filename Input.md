@@ -38,7 +38,7 @@ This section contains all functions relating to keyboard, mouse, and gamepad inp
 * [CP_Input_GamepadConnectedAdvanced](#CP_Sound_Load)
 
 # CP_Input_KeyTriggered
-Returns TRUE if key was just pressed this frame, note this does not include being held down. Returns FALSE otherwise.
+Returns TRUE if the specified key was just pressed this frame. Returns FALSE otherwise, including when the key is held down.
 
 ## Function
 ```C
@@ -46,48 +46,48 @@ CP_BOOL CP_Input_KeyTriggered(CP_KEY keyCode);
 ```
 
 ### Parameters
-* keyCode - [CP_KEY](Types/#CP_KEY) The key being checked.
+* keyCode [CP_KEY](Types/#CP_KEY) - The key being checked.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the key was pressed this frame, FALSE otherwise.
 
 ## Example
 ```C
-void update(void)
+void update()
 {
-  // If this is the first frame the spacebar is pressed
-  if (CP_Input_KeyTriggered(KEY_SPACE))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
-  }
-  // If spacebar is being held
-  else if (CP_Input_KeyDown(KEY_SPACE))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
-  }
-  // If spacebar was just released
-  else if (CP_Input_KeyReleased(KEY_SPACE))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
-  }
-  // Default state
-  else
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  }
+    // If this is the first frame the spacebar is pressed
+    if (CP_Input_KeyTriggered(KEY_SPACE))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
+    }
+    // If spacebar is being held
+    else if (CP_Input_KeyDown(KEY_SPACE))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
+    }
+    // If spacebar was just released
+    else if (CP_Input_KeyReleased(KEY_SPACE))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
+    }
+    // Default state
+    else
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+    }
 }
 ```
 
 ## Related
 * [CP_KEY](Types/#CP_KEY)
 * [CP_BOOL](Types/#CP_BOOL)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_KeyDown](Input/#CP_Input_KeyDown)
 * [CP_Input_KeyReleased](Input/#CP_Input_KeyReleased)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_KeyReleased
-Returns TRUE if key was released this frame. Returns FALSE otherwise.
+Returns TRUE if the specified key was released this frame. Returns FALSE otherwise.
 
 ## Function
 ```C
@@ -95,48 +95,48 @@ CP_BOOL CP_Input_KeyReleased(CP_KEY keyCode);
 ```
 
 ### Parameters
-* keyCode - [CP_KEY](Types/#CP_KEY) The key being checked.
+* keyCode [CP_KEY](Types/#CP_KEY) - The key being checked.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the key was just released, FALSE otherwise.
 
 ## Example
 ```C
-void update(void)
+void update()
 {
-  // If this is the first frame the spacebar is pressed
-  if (CP_Input_KeyTriggered(KEY_SPACE))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
-  }
-  // If spacebar is being held
-  else if (CP_Input_KeyDown(KEY_SPACE))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
-  }
-  // If spacebar was just released
-  else if (CP_Input_KeyReleased(KEY_SPACE))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
-  }
-  // Default state
-  else
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  }
+    // If this is the first frame the spacebar is pressed
+    if (CP_Input_KeyTriggered(KEY_SPACE))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
+    }
+    // If spacebar is being held
+    else if (CP_Input_KeyDown(KEY_SPACE))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
+    }
+    // If spacebar was just released
+    else if (CP_Input_KeyReleased(KEY_SPACE))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
+    }
+    // Default state
+    else
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+    }
 }
 ```
 
 ## Related
 * [CP_KEY](Types/#CP_KEY)
 * [CP_BOOL](Types/#CP_BOOL)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_KeyDown](Input/#CP_Input_KeyDown)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_KeyDown
-Returns TRUE if the key is down.  Note: This is true on the first frame and any subsequent frames that the key may be held.  Returns FALSE otherwise.
+Returns TRUE if the specified key is down. Note: This is true on the first frame and any subsequent frames that the key may be held. Returns FALSE otherwise.
 
 ## Function
 ```C
@@ -144,48 +144,48 @@ CP_BOOL CP_Input_KeyDown(CP_KEY keyCode);
 ```
 
 ### Parameters
-* keyCode - [CP_KEY](Types/#CP_KEY) The key being checked.
+* keyCode [CP_KEY](Types/#CP_KEY) - The key being checked.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the key is being held down, FALSE otherwise.
 
 ## Example
 ```C
-void update(void)
+void update()
 {
-  // If this is the first frame the spacebar is pressed
-  if (CP_Input_KeyTriggered(KEY_SPACE))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
-  }
-  // If spacebar is being held
-  else if (CP_Input_KeyDown(KEY_SPACE))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
-  }
-  // If spacebar was just released
-  else if (CP_Input_KeyReleased(KEY_SPACE))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
-  }
-  // Default state
-  else
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  }
+    // If this is the first frame the spacebar is pressed
+    if (CP_Input_KeyTriggered(KEY_SPACE))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
+    }
+    // If spacebar is being held
+    else if (CP_Input_KeyDown(KEY_SPACE))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
+    }
+    // If spacebar was just released
+    else if (CP_Input_KeyReleased(KEY_SPACE))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
+    }
+    // Default state
+    else
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+    }
 }
 ```
 
 ## Related
 * [CP_KEY](Types/#CP_KEY)
 * [CP_BOOL](Types/#CP_BOOL)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_KeyReleased](Input/#CP_Input_KeyReleased)
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_MouseTriggered
-Returns TRUE if the mouse button was pressed this frame, note does not return TRUE on being held down. Returns FALSE otherwise.
+Returns TRUE if the specified mouse button was pressed this frame. Returns FALSE otherwise, including when the button is held down.
 
 ## Function
 ```C
@@ -193,48 +193,48 @@ CP_BOOL CP_Input_MouseTriggered(CP_MOUSE button);
 ```
 
 ### Parameters
-* button - [CP_MOUSE](Types/#CP_MOUSE) The mouse button being checked.
+* button [CP_MOUSE](Types/#CP_MOUSE) - The mouse button being checked.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the button was just pressed, FALSE otherwise.
 
 ## Example
 ```C
-void update(void)
+void update()
 {
-  // If this is the first frame the left mouse button is pressed
-  if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
-  }
-  // If left mouse button is being held
-  else if (CP_Input_MouseDown(MOUSE_BUTTON_LEFT))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
-  }
-  // If left mouse button was just released
-  else if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
-  }
-  // Default state
-  else
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  }
+    // If this is the first frame the left mouse button is pressed
+    if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
+    }
+    // If left mouse button is being held
+    else if (CP_Input_MouseDown(MOUSE_BUTTON_LEFT))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
+    }
+    // If left mouse button was just released
+    else if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
+    }
+    // Default state
+    else
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+    }
 }
 ```
 
 ## Related
 * [CP_MOUSE](Types/#CP_MOUSE)
 * [CP_BOOL](Types/#CP_BOOL)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_MouseDown](Input/#CP_Input_MouseDown)
 * [CP_Input_MouseReleased](Input/#CP_Input_MouseReleased)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_MouseReleased
-Returns TRUE if mouse button was released this frame. Returns FALSE otherwise.
+Returns TRUE if the specified mouse button was released this frame. Returns FALSE otherwise.
 
 ## Function
 ```C
@@ -242,48 +242,48 @@ CP_BOOL CP_Input_MouseReleased(CP_MOUSE button);
 ```
 
 ### Parameters
-* button - [CP_MOUSE](Types/#CP_MOUSE) The mouse button being checked.
+* button [CP_MOUSE](Types/#CP_MOUSE) - The mouse button being checked.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the button was just released, otherwise FALSE.
 
 ## Example
 ```C
-void update(void)
+void update()
 {
-  // If this is the first frame the left mouse button is pressed
-  if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
-  }
-  // If left mouse button is being held
-  else if (CP_Input_MouseDown(MOUSE_BUTTON_LEFT))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
-  }
-  // If left mouse button was just released
-  else if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
-  }
-  // Default state
-  else
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  }
+    // If this is the first frame the left mouse button is pressed
+    if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
+    }
+    // If left mouse button is being held
+    else if (CP_Input_MouseDown(MOUSE_BUTTON_LEFT))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
+    }
+    // If left mouse button was just released
+    else if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
+    }
+    // Default state
+    else
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+    }
 }
 ```
 
 ## Related
 * [CP_MOUSE](Types/#CP_MOUSE)
 * [CP_BOOL](Types/#CP_BOOL)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_MouseDown](Input/#CP_Input_MouseDown)
 * [CP_Input_MouseTriggered](Input/#CP_Input_MouseTriggered)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_MouseDown
-Returns TRUE if the mouse button is pressed.  Note: This is true on the first frame and any subsequent frames the button remains pressed.  Returns FALSE otherwise.
+Returns TRUE if the mouse button is pressed. Note: This is true on the first frame and any subsequent frames the button remains pressed. Returns FALSE otherwise.
 
 ## Function
 ```C
@@ -291,45 +291,45 @@ CP_BOOL CP_Input_MouseDown(CP_MOUSE button);
 ```
 
 ### Parameters
-* button - [CP_MOUSE](Types/#CP_MOUSE) The mouse button being checked.
+* button [CP_MOUSE](Types/#CP_MOUSE) - The mouse button being checked.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the button is pressed, FALSE otherwise.
 
 ## Example
 ```C
-void update(void)
+void update()
 {
-  // If this is the first frame the left mouse button is pressed
-  if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
-  }
-  // If left mouse button is being held
-  else if (CP_Input_MouseDown(MOUSE_BUTTON_LEFT))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
-  }
-  // If left mouse button was just released
-  else if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT))
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
-  }
-  // Default state
-  else
-  {
-    CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  }
+    // If this is the first frame the left mouse button is pressed
+    if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 192, 203, 255));
+    }
+    // If left mouse button is being held
+    else if (CP_Input_MouseDown(MOUSE_BUTTON_LEFT))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(25, 180, 220, 255));
+    }
+    // If left mouse button was just released
+    else if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT))
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(255, 128, 0, 255));
+    }
+    // Default state
+    else
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+    }
 }
 ```
 
 ## Related
 * [CP_MOUSE](Types/#CP_MOUSE)
 * [CP_BOOL](Types/#CP_BOOL)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_MouseReleased](Input/#CP_Input_MouseReleased)
 * [CP_Input_MouseTriggered](Input/#CP_Input_MouseTriggered)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_MouseMoved
 This function returns TRUE if the mouse was moved since the last frame. Returns FALSE otherwise.
@@ -343,19 +343,20 @@ CP_BOOL CP_Input_MouseMoved(void);
 This function has no parameters.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the mouse has been moved, FALSE otherwise.
 
 ## Example
 ```C
 void update(void)
 {
-	if (CP_Input_MouseMoved())
-	{
-		CP_Graphics_ClearBackground(CP_Color_Create(0, 255, 0, 255));
-	}
-	else {
-		CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 255, 255));
-	}
+    if (CP_Input_MouseMoved())
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(0, 255, 0, 255));
+    }
+    else
+    {
+        CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 255, 255));
+    }
 }
 ```
 
@@ -364,7 +365,7 @@ void update(void)
 * [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_MouseClicked
-This function returns TRUE if the left mouse button was released this frame. Returns FALSE otherwise.
+This function returns TRUE if the left mouse button was **released** this frame. Returns FALSE otherwise.
 
 ## Function
 ```C
@@ -375,7 +376,7 @@ CP_Bool CP_Input_MouseClicked(void);
 This function has no parameters.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the left button was released, FALSE otherwise.
 
 ## Example
 ```C
@@ -383,13 +384,13 @@ CP_Color bgColor = CP_Color_Create(0, 255, 0, 255);
 
 void update(void)
 {
-  // Get a random color for the background when the mouse is clicked
-  if (CP_Input_MouseClicked())
-  {
-    bgColor = CP_Color_Create(CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), 255);
-  }
+    // Get a random color for the background when the mouse is clicked
+    if (CP_Input_MouseClicked())
+    {
+        bgColor = CP_Color_Create(CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), 255);
+    }
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
@@ -410,7 +411,7 @@ CP_Bool CP_Input_MouseDoubleClicked(void);
 This function has no parameters.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the left button was double-clicked, FALSE otherwise.
 
 ## Example
 ```C
@@ -418,13 +419,13 @@ CP_Color bgColor = CP_Color_Create(0, 255, 0, 255);
 
 void update(void)
 {
-  // Get a random color for the background when the mouse is double-clicked
-  if (CP_Input_MouseDoubleClicked())
-  {
-    bgColor = CP_Color_Create(CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), 255);
-  }
+    // Get a random color for the background when the mouse is double-clicked
+    if (CP_Input_MouseDoubleClicked())
+    {
+        bgColor = CP_Color_Create(CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), CP_Random_RangeInt(0, 255), 255);
+    }
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
@@ -442,10 +443,10 @@ CP_Bool CP_Input_MouseDragged(CP_Mouse button);
 ```
 
 ### Parameters
-* button - [CP_MOUSE](Types/#CP_MOUSE) The mouse button being checked.
+* button [CP_MOUSE](Types/#CP_MOUSE) - The mouse button being checked.
 
 ### Return
-This function returns a [CP_BOOL](Types/#CP_BOOL).
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if the specified button is held and moved, FALSE otherwise.
 
 ## Example
 ```C
@@ -453,20 +454,20 @@ float delta = 0.0f;
 
 void update(void)
 {
-  if (CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))
-  {
-    if (CP_Input_GetMouseDeltaX() < 0.0f)
+    if (CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))
     {
-      delta -= 5.0f;
+        if (CP_Input_GetMouseDeltaX() < 0.0f)
+        {
+            delta -= 5.0f;
+        }
+        else
+        {
+            delta += 5.0f;
+        }
     }
-    else
-    {
-      delta += 5.0f;
-    }
-  }
 
-  CP_Settings_Background(CP_Color_Create(255, 255, 255, 255));
-  CP_Graphics_DrawCircle(CP_System_GetWindowWidth() / 2.0f + delta, (float)CP_System_GetWindowHeight() / 2.0f, 4.0f);
+    CP_Settings_Background(CP_Color_Create(255, 255, 255, 255));
+    CP_Graphics_DrawCircle(CP_System_GetWindowWidth() / 2.0f + delta, (float)CP_System_GetWindowHeight() / 2.0f, 4.0f);
 }
 ```
 
@@ -490,7 +491,7 @@ float CP_Input_MouseWheel(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The mouse wheel change since last frame.
 
 ## Example
 ```C
@@ -499,17 +500,17 @@ CP_Color bgColor = CP_Color_Create(62, 157, 189, 255);
 
 void update(void)
 {
-  float newMouseWheel = CP_Input_MouseWheel();
-  if (newMouseWheel > prevMouseWheel)
-  {
-    bgColor.a += 1;
-  }
-  else if (newMouseWheel < prevMouseWheel)
-  {
-    bgColor.a -= 1;
-  }
+    float newMouseWheel = CP_Input_MouseWheel();
+    if (newMouseWheel > prevMouseWheel)
+    {
+        bgColor.a += 1;
+    }
+    else if (newMouseWheel < prevMouseWheel)
+    {
+        bgColor.a -= 1;
+    }
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
@@ -529,14 +530,14 @@ float CP_Input_GetMouseX(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The current X position of the mouse.
 
 ## Example
 ```C
 void draw()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
-  CP_Graphics_DrawLine(CP_Input_GetMouseX(), 20, CP_Input_GetMouseX(), 80);
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+    CP_Graphics_DrawLine(CP_Input_GetMouseX(), 20, CP_Input_GetMouseX(), 80);
 }
 ```
 
@@ -557,14 +558,14 @@ float CP_Input_GetMouseY(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The current Y position of the mouse.
 
 ## Example
 ```C
 void draw()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
-  CP_Graphics_DrawLine(20, CP_Input_GetMouseY(), 80, CP_Input_GetMouseY());
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+    CP_Graphics_DrawLine(20, CP_Input_GetMouseY(), 80, CP_Input_GetMouseY());
 }
 ```
 
@@ -574,7 +575,7 @@ void draw()
 * [CP_Graphics_DrawLine](Graphics/#CP_Graphics_DrawLine)
 
 # CP_Input_GetMousePreviousX
-The function **CP_Input_GetMousePreviousX()** always returns the previous horizontal coordinate of the mouse. This value will be the same as [CP_Input_GetMouseX](#CP_Input_GetMouseX) the previous frame. This will track the position of the mouse anywhere on the screen, even if the window is in the background.
+This function always returns the previous horizontal coordinate of the mouse. This value will be the same as [CP_Input_GetMouseX](#CP_Input_GetMouseX) the previous frame. This will track the position of the mouse anywhere on the screen, even if the window is in the background.
 
 ## Function
 ```C
@@ -585,27 +586,27 @@ float CP_Input_GetMousePreviousX(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The X position of the mouse on the previous frame.
 
 ## Example
 ```C
 void draw()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
-  CP_Graphics_DrawLine(CP_Input_GetMouseX(), CP_Input_GetMouseY(), CP_Input_GetMousePreviousX(), CP_Input_GetMousePreviousY());
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+    CP_Graphics_DrawLine(CP_Input_GetMouseX(), CP_Input_GetMouseY(), CP_Input_GetMousePreviousX(), CP_Input_GetMousePreviousY());
 }
 ```
 
 ## Related
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
 * [CP_Input_GetMousePreviousY](Input/#CP_Input_GetMousePreviousY)
 * [CP_Graphics_DrawLine](Graphics/#CP_Graphics_DrawLine)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_GetMousePreviousY
-The function **CP_Input_GetMousePreviousY()** always returns the previous vertical coordinate of the mouse. This value will be the same as [CP_Input_GetMouseY](#CP_Input_GetMouseY) the previous frame. This will track the position of the mouse anywhere on the screen, even if the window is in the background.
+This function always returns the previous vertical coordinate of the mouse. This value will be the same as [CP_Input_GetMouseY](#CP_Input_GetMouseY) the previous frame. This will track the position of the mouse anywhere on the screen, even if the window is in the background.
 
 ## Function
 ```C
@@ -616,24 +617,24 @@ float CP_Input_GetMousePreviousY(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The Y position of the mouse on the previous frame.
 
 ## Example
 ```C
 void draw()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
-  CP_Graphics_DrawLine(CP_Input_GetMouseX(), CP_Input_GetMouseY(), CP_Input_GetMousePreviousX(), CP_Input_GetMousePreviousY());
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+    CP_Graphics_DrawLine(CP_Input_GetMouseX(), CP_Input_GetMouseY(), CP_Input_GetMousePreviousX(), CP_Input_GetMousePreviousY());
 }
 ```
 
 ## Related
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
 * [CP_Input_GetMousePreviousX](Input/#CP_Input_GetMousePreviousX)
 * [CP_Graphics_DrawLine](Graphics/#CP_Graphics_DrawLine)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_GetMouseDeltaX
 This function returns the difference between the mouse's horizontal coordinate on the previous frame and on this frame.
@@ -647,7 +648,7 @@ float CP_Input_GetMouseDeltaX(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The difference in the X position from the previous frame.
 
 ## Example
 ```C
@@ -655,6 +656,7 @@ float horizontalChange = CP_Input_GetMouseDeltaX();
 ```
 
 ## Related
+* [CP_Input_GetMouseDeltaY](#CP_Input_GetMouseDeltaY)
 
 # CP_Input_GetMouseDeltaY
 This function returns the difference between the mouse's vertical coordinate on the previous frame and on this frame.
@@ -668,7 +670,7 @@ float CP_Input_GetMouseDeltaY(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The difference in the Y position from the previous frame.
 
 ## Example
 ```C
@@ -676,9 +678,10 @@ float verticalChange = CP_Input_GetMouseDeltaY();
 ```
 
 ## Related
+* [CP_Input_GetMouseDeltaX](#CP_Input_GetMouseDeltaX)
 
 # CP_Input_GetMouseWorldX
-The function **CP_Input_GetMouseWorldX()** always returns the current horizontal coordinate of the mouse in world space. This means that the mouse position will be translated by any transformation functions called ([CP_Settings_Translate](Settings/#CP_Settings_Translate), [CP_Settings_Scale](Settings/#CP_Settings_Scale), [CP_Settings_Rotate](Settings/#CP_Settings_Rotate)). This will track the position of the mouse anywhere on the screen, even if the window is in the background.
+Returns the current horizontal coordinate of the mouse in world space. This means that the mouse position will be translated by any transformation functions called ([CP_Settings_Translate](Settings/#CP_Settings_Translate), [CP_Settings_Scale](Settings/#CP_Settings_Scale), [CP_Settings_Rotate](Settings/#CP_Settings_Rotate)). This will track the position of the mouse anywhere on the screen, even if the window is in the background.
 
 ## Function
 ```C
@@ -689,29 +692,29 @@ float CP_Input_GetMouseWorldX(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The X position of the mouse in world space.
 
 ## Example
 ```C
 void draw()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
-  CP_Settings_Translate(CP_Input_GetMouseX(), CP_Input_GetMouseY());
-  CP_Graphics_DrawLine(0, 0, CP_Input_GetMouseWorldX(), CP_Input_GetMouseWorldY());
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+    CP_Settings_Translate(CP_Input_GetMouseX(), CP_Input_GetMouseY());
+    CP_Graphics_DrawLine(0, 0, CP_Input_GetMouseWorldX(), CP_Input_GetMouseWorldY());
 }
 ```
 
 ## Related
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
 * [CP_Input_GetMouseWorldY](Input/#CP_Input_GetMouseWorldY)
 * [CP_Settings_Translate](Settings/#CP_Settings_Translate)
 * [CP_Graphics_DrawLine](Graphics/#CP_Graphics_DrawLine)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_GetMouseWorldY
-The function **CP_Input_GetMouseWorldY()** always returns the current vertical coordinate of the mouse in world space. This means that the mouse position will be translated by any transformation functions called ([CP_Settings_Translate](Settings/#CP_Settings_Translate), [CP_Settings_Scale](Settings/#CP_Settings_Scale), [CP_Settings_Rotate](Settings/#CP_Settings_Rotate)). This will track the position of the mouse anywhere on the screen, even if the window is in the background.
+Returns the current vertical coordinate of the mouse in world space. This means that the mouse position will be translated by any transformation functions called ([CP_Settings_Translate](Settings/#CP_Settings_Translate), [CP_Settings_Scale](Settings/#CP_Settings_Scale), [CP_Settings_Rotate](Settings/#CP_Settings_Rotate)). This will track the position of the mouse anywhere on the screen, even if the window is in the background.
 
 ## Function
 ```C
@@ -722,26 +725,26 @@ float CP_Input_GetMouseWorldX(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The Y position of the mouse in world space.
 
 ## Example
 ```C
 void draw()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
-  CP_Settings_Translate(CP_Input_GetMouseX(), CP_Input_GetMouseY());
-  CP_Graphics_DrawLine(0, 0, CP_Input_GetMouseWorldX(), CP_Input_GetMouseWorldY());
+    CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
+    CP_Settings_Translate(CP_Input_GetMouseX(), CP_Input_GetMouseY());
+    CP_Graphics_DrawLine(0, 0, CP_Input_GetMouseWorldX(), CP_Input_GetMouseWorldY());
 }
 ```
 
 ## Related
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
 * [CP_Input_GetMouseWorldX](Input/#CP_Input_GetMouseWorldX)
 * [CP_Settings_Translate](Settings/#CP_Settings_Translate)
 * [CP_Graphics_DrawLine](Graphics/#CP_Graphics_DrawLine)
+* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Input_GamepadTriggered
 This function returns TRUE when the specified gamepad button has been pressed on this frame but was not pressed on the previous frame. Returns FALSE otherwise.
@@ -752,21 +755,21 @@ CP_BOOL CP_Input_GamepadTriggered(CP_GAMEPAD button);
 ```
 
 ### Parameters
-* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
+* button ([CP_GAMEPAD](Types/#CP_GAMEPAD)) - The enum value corresponding to the button you want to check.
 
 ### Return
-[CP_BOOL](Types/#CP_BOOL)
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the button was initially pressed, FALSE otherwise.
 
 ## Example
 ```C
 void update()
 {
-  CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
+    CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
 
-  if (CP_Input_GamepadTriggered(GAMEPAD_A))
-    bgColor = CP_Color_Create(0, 0, 255, 255);
+    if (CP_Input_GamepadTriggered(GAMEPAD_A))
+        bgColor = CP_Color_Create(0, 0, 255, 255);
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
@@ -785,22 +788,22 @@ CP_BOOL CP_Input_GamepadTriggeredAdvanced(CP_GAMEPAD button, int gamepadIndex);
 ```
 
 ### Parameters
-* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
-* gamepadIndex - (int) The index of the gamepad to check.
+* button ([CP_GAMEPAD](Types/#CP_GAMEPAD)) - The enum value corresponding to the button you want to check.
+* gamepadIndex (int) - The index of the gamepad to check.
 
 ### Return
-[CP_BOOL](Types/#CP_BOOL)
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the specified button on the specified gamepad is triggered, FALSE otherwise.
 
 ## Example
 ```C
 void update()
 {
-  CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
+    CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
 
-  if (CP_Input_GamepadTriggeredAdvanced(GAMEPAD_A, 0))
-    bgColor = CP_Color_Create(0, 0, 255, 255);
+    if (CP_Input_GamepadTriggeredAdvanced(GAMEPAD_A, 0))
+        bgColor = CP_Color_Create(0, 0, 255, 255);
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
@@ -818,10 +821,10 @@ CP_BOOL CP_Input_GamepadReleased(CP_GAMEPAD button);
 ```
 
 ### Parameters
-* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
+* button ([CP_GAMEPAD](Types/#CP_GAMEPAD)) - The enum value corresponding to the button you want to check.
 
 ### Return
-[CP_BOOL](Types/#CP_BOOL)
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the button is released, FALSE otherwise.
 
 ## Example
 ```C
@@ -829,12 +832,12 @@ CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
 
 void update()
 {
-  if (CP_Input_GamepadTriggered(GAMEPAD_X))
-    bgColor = CP_Color_Create(0, 0, 255, 255);
-  else if (CP_Input_GamepadReleased(GAMEPAD_X))
-    bgColor = CP_Color_Create(0, 255, 0, 255);
+    if (CP_Input_GamepadTriggered(GAMEPAD_X))
+        bgColor = CP_Color_Create(0, 0, 255, 255);
+    else if (CP_Input_GamepadReleased(GAMEPAD_X))
+        bgColor = CP_Color_Create(0, 255, 0, 255);
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
@@ -853,11 +856,11 @@ CP_BOOL CP_Input_GamepadReleasedAdvanced(CP_GAMEPAD button, int gamepadIndex);
 ```
 
 ### Parameters
-* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
-* gamepadIndex - (int) The index of the gamepad to check.
+* button ([CP_GAMEPAD](Types/#CP_GAMEPAD)) - The enum value corresponding to the button you want to check.
+* gamepadIndex (int) - The index of the gamepad to check.
 
 ### Return
-[CP_BOOL](Types/#CP_BOOL)
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the specified button and gamepad is released, FALSE otherwise.
 
 ## Example
 ```C
@@ -865,12 +868,12 @@ CP_Color bgColor = CP_Color_Create(255, 0, 0, 255);
 
 void update()
 {
-  if (CP_Input_GamepadTriggeredAdvanced(GAMEPAD_X, 1))
-    bgColor = CP_Color_Create(0, 0, 255, 255);
-  else if (CP_Input_GamepadReleasedAdvanced(GAMEPAD_X, 1))
-    bgColor = CP_Color_Create(0, 255, 0, 255);
+    if (CP_Input_GamepadTriggeredAdvanced(GAMEPAD_X, 1))
+        bgColor = CP_Color_Create(0, 0, 255, 255);
+    else if (CP_Input_GamepadReleasedAdvanced(GAMEPAD_X, 1))
+        bgColor = CP_Color_Create(0, 255, 0, 255);
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
@@ -889,22 +892,22 @@ CP_BOOL CP_Input_GamepadDown(CP_GAMEPAD button);
 ```
 
 ### Parameters
-* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
+* button ([CP_GAMEPAD](Types/#CP_GAMEPAD)) - The enum value corresponding to the button you want to check.
 
 ### Return
-[CP_BOOL](Types/#CP_BOOL)
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the button is held down, FALSE otherwise.
 
 ## Example
 ```C
 void update()
 {
-  CP_Color bgColor;
-  if (CP_Input_GamepadDown(GAMEPAD_A))
-    bgColor = CP_Color_Create(18, 104, 107, 255);
-  else
-    bgColor = CP_Color_Create(166, 235, 237, 255);
+    CP_Color bgColor;
+    if (CP_Input_GamepadDown(GAMEPAD_A))
+        bgColor = CP_Color_Create(18, 104, 107, 255);
+    else
+        bgColor = CP_Color_Create(166, 235, 237, 255);
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
@@ -922,23 +925,23 @@ CP_BOOL CP_Input_GamepadDownAdvanced(CP_GAMEPAD button, int gamepadIndex);
 ```
 
 ### Parameters
-* button - ([CP_GAMEPAD](Types/#CP_GAMEPAD)) The enum value corresponding to the button you want to check.
-* gamepadIndex - (int) The index of the gamepad to check.
+* button ([CP_GAMEPAD](Types/#CP_GAMEPAD)) - The enum value corresponding to the button you want to check.
+* gamepadIndex (int) - The index of the gamepad to check.
 
 ### Return
-[CP_BOOL](Types/#CP_BOOL)
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE when the specified button and gamepad is held down, FALSE otherwise.
 
 ## Example
 ```C
 void update()
 {
-  CP_Color bgColor;
-  if (CP_Input_GamepadDownAdvanced(GAMEPAD_A, 2))
-    bgColor = CP_Color_Create(18, 104, 107, 255);
-  else
-    bgColor = CP_Color_Create(166, 235, 237, 255);
+    CP_Color bgColor;
+    if (CP_Input_GamepadDownAdvanced(GAMEPAD_A, 2))
+        bgColor = CP_Color_Create(18, 104, 107, 255);
+    else
+        bgColor = CP_Color_Create(166, 235, 237, 255);
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
@@ -959,7 +962,7 @@ float CP_Input_GamepadRightTrigger(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The right trigger value.
 
 ## Example
 ```C
@@ -977,10 +980,10 @@ float CP_Input_GamepadRightTriggerAdvanced(int gamepadIndex);
 ```
 
 ### Parameters
-* button - (int) The index of the gamepad you want to check.
+* button (int) - The index of the gamepad you want to check.
 
 ### Return
-float
+* float - The value of the right trigger on the specified gamepad.
 
 ## Example
 ```C
@@ -1001,7 +1004,7 @@ float CP_Input_GamepadLeftTrigger(void);
 This function has no parameters.
 
 ### Return
-float
+* float - The left trigger value.
 
 ## Example
 ```C
@@ -1019,10 +1022,10 @@ float CP_Input_GamepadLeftTriggerAdvanced(int gamepadIndex);
 ```
 
 ### Parameters
-* button - (int) The index of the gamepad you want to check.
+* button (int) - The index of the gamepad you want to check.
 
 ### Return
-float
+* float - The value of the left trigger on the specified gamepad.
 
 ## Example
 ```C
@@ -1043,7 +1046,7 @@ CP_Vector CP_Input_GamepadRightStick(void);
 This function has no parameters.
 
 ### Return
-[CP_Vector](Types/#CP_Vector)
+* [CP_Vector](Types/#CP_Vector) - The right stick X and Y values.
 
 ## Example
 ```C
@@ -1061,10 +1064,10 @@ CP_Vector CP_Input_GamepadRightStickAdvanced(int gamepadIndex);
 ```
 
 ### Parameters
-* button - (int) The index of the gamepad you want to check.
+* button (int) - The index of the gamepad you want to check.
 
 ### Return
-float
+* [CP_Vector](Types/#CP_Vector) - The right stick X and Y values on the specified gamepad.
 
 ## Example
 ```C
@@ -1085,7 +1088,7 @@ CP_Vector CP_Input_GamepadLeftStick(void);
 This function has no parameters.
 
 ### Return
-[CP_Vector](Types/#CP_Vector)
+* [CP_Vector](Types/#CP_Vector) - The left stick X and Y values.
 
 ## Example
 ```C
@@ -1103,10 +1106,10 @@ CP_Vector CP_Input_GamepadLeftStickAdvanced(int gamepadIndex);
 ```
 
 ### Parameters
-* button - (int) The index of the gamepad you want to check.
+* button (int) - The index of the gamepad you want to check.
 
 ### Return
-float
+* [CP_Vector](Types/#CP_Vector) - The left stick X and Y values on the specified gamepad.
 
 ## Example
 ```C
@@ -1127,29 +1130,29 @@ CP_BOOL CP_Input_GamepadConnected(void);
 This function has no parameters.
 
 ### Return
-[CP_BOOL](Types/#CP_BOOL)
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if a gamepad is connected, FALSE if not.
 
 ## Example
 ```C
 void update()
 {
-  CP_Color bgColor;
-  if (CP_Input_GamepadConnected() && CP_Input_GamepadDown(GAMEPAD_A))
-    bgColor = CP_Color_Create(18, 104, 107, 255);
-  else if (CP_Input_KeyDown(KEY_A))
-    bgColor = CP_Color_Create(18, 104, 107, 255);
-  else
-    bgColor = CP_Color_Create(166, 235, 237, 255);
+    CP_Color bgColor;
+    if (CP_Input_GamepadConnected() && CP_Input_GamepadDown(GAMEPAD_A))
+        bgColor = CP_Color_Create(18, 104, 107, 255);
+    else if (CP_Input_KeyDown(KEY_A))
+        bgColor = CP_Color_Create(18, 104, 107, 255);
+    else
+        bgColor = CP_Color_Create(166, 235, 237, 255);
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
 ## Related
-* [CP_Color](Types/#CP_Color)
 * [CP_Input_GamepadDown](Input/#CP_Input_GamepadDown)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_KeyDown](Input/#CP_Input_KeyDown)
+* [CP_Color](Types/#CP_Color)
+* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
 # CP_Input_GamepadConnectedAdvanced
@@ -1161,30 +1164,30 @@ CP_BOOL CP_Input_GamepadConnectedAdvanced(int gamepadIndex);
 ```
 
 ### Parameters
-* button - (int) The index of the gamepad you want to check for.
+* button (int) - The index of the gamepad you want to check for.
 
 ### Return
-[CP_BOOL](Types/#CP_BOOL)
+* [CP_BOOL](Types/#CP_BOOL) - Will be TRUE if there is a gamepad connected at the specified index, FALSE otherwise.
 
 ## Example
 ```C
 void update()
 {
-  CP_Color bgColor;
-  if (CP_Input_GamepadConnectedAdvanced(0) && CP_Input_GamepadDownAdvanced(GAMEPAD_A, 0))
-    bgColor = CP_Color_Create(18, 104, 107, 255);
-  else if (CP_Input_KeyDown(KEY_A))
-    bgColor = CP_Color_Create(18, 104, 107, 255);
-  else
-    bgColor = CP_Color_Create(166, 235, 237, 255);
+    CP_Color bgColor;
+    if (CP_Input_GamepadConnectedAdvanced(0) && CP_Input_GamepadDownAdvanced(GAMEPAD_A, 0))
+        bgColor = CP_Color_Create(18, 104, 107, 255);
+    else if (CP_Input_KeyDown(KEY_A))
+        bgColor = CP_Color_Create(18, 104, 107, 255);
+    else
+        bgColor = CP_Color_Create(166, 235, 237, 255);
 
-  CP_Graphics_ClearBackground(bgColor);
+    CP_Graphics_ClearBackground(bgColor);
 }
 ```
 
 ## Related
-* [CP_Color](Types/#CP_Color)
 * [CP_Input_GamepadDownAdvanced](Input/#CP_Input_GamepadDownAdvanced)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_KeyDown](Input/#CP_Input_KeyDown)
+* [CP_Color](Types/#CP_Color)
+* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)

@@ -1,5 +1,3 @@
-***COMPLETE***
-
 This section contains all C_Processing types declared in cprocessing_common.h
 
 # Table Of Contents
@@ -29,12 +27,12 @@ This section contains all C_Processing types declared in cprocessing_common.h
 A TRUE (1) or FALSE (0) type.
 
 # CP_Image
-A type used to store loaded images. 
+A type used to store loaded images.
 
 ## Related
 * [All Image Functions](Image)
 * [CP_Image_Load](Image/#CP_Image_Load)
-* [CP_Image_Draw](Image/#CP_Image_Draw) 
+* [CP_Image_Draw](Image/#CP_Image_Draw)
 * [CP_Image_Free](Image/#CP_Image_Free)
 
 # CP_Sound
@@ -64,7 +62,7 @@ A type that stores red, green, blue, and alpha values of a color (RGBA). Each co
 * gray 50% - CP_Color_Create(128, 128, 128, 255)
 * red - CP_Color_Create(255, 0, 0, 255)
 * green - CP_Color_Create(0, 255, 0, 255)
-* blue - CP_Color_Create(0, 0, 255, 255) 
+* blue - CP_Color_Create(0, 0, 255, 255)
 
 ## Related
 * [All Color Functions](Color)
@@ -79,7 +77,7 @@ A type that stores the hue, saturation, light, and alpha of a color (HSLA). Hue 
 * [CP_ColorHSL_Create](Color/#CP_ColorHSL_Create)
 
 # CP_LINE_CAP_MODE
-Indicates how the ends of lines should be drawn. The default is CP_LINE_CAP_BUTT
+Indicates how the ends of lines should be drawn. The default is CP_LINE_CAP_BUTT.
 
 ## Valid Enums
 * CP_LINE_CAP_BUTT
@@ -90,7 +88,7 @@ Indicates how the ends of lines should be drawn. The default is CP_LINE_CAP_BUTT
 * [CP_Settings_LineCapMode](Settings/#CP_Settings_LineCapMode)
 
 # CP_LINE_JOINT_MODE
-Controls how sharp corners are when drawing. Default is CP_LINE_JOINT_BEVEL
+Controls how sharp corners are when drawing. Default is CP_LINE_JOINT_BEVEL.
 
 ## Valid Enums
 * CP_LINE_JOINT_ROUND
@@ -101,8 +99,7 @@ Controls how sharp corners are when drawing. Default is CP_LINE_JOINT_BEVEL
 * [CP_Settings_LineJointMode](Settings/#CP_Settings_LineJointMode)
 
 # CP_POSITION_MODE
-Controls the local origin for drawing functions.
-Center will draw objects from the center, corner will draw from the top left corner
+Controls the local origin for drawing functions. Center will draw objects from the center, corner will draw from the top left corner.
 
 ## Valid Enums
 * CP_POSITION_CENTER
@@ -114,8 +111,7 @@ Center will draw objects from the center, corner will draw from the top left cor
 * [CP_Settings_ImageMode](Settings/#CP_Settings_ImageMode)
 
 # CP_BLEND_MODE
-Controls the math that is done when two colors are drawn on top of each other.
-CP_BLEND_ALPHA is the default.
+Controls the math that is done when two colors are drawn on top of each other. CP_BLEND_ALPHA is the default.
 
 ## Valid Enums
 * CP_BLEND_ALPHA - Blends the two colors together naturally
@@ -129,7 +125,7 @@ CP_BLEND_ALPHA is the default.
 * [CP_Settings_BlendMode](Settings/#CP_Settings_BlendMode)
 
 # CP_IMAGE_FILTER_MODE
-Chooses what math to use when anti-aliasing images
+Chooses what math to use when anti-aliasing images.
 
 ## Valid Enums
 * CP_IMAGE_FILTER_NEAREST - Filters the nearest pixel of the image, good for pixel art, has sharp edges
@@ -174,7 +170,7 @@ Controls the vertical alignment of text when drawing.
 * [CP_Settings_TextAlignment](Settings/#CP_Settings_TextAlignment)
 
 # CP_SOUND_GROUP
-Allows for the organization of sounds within different groups
+Allows for the organization of sounds within different groups.
 
 ## Valid Enums
 * CP_SOUND_GROUP_0
@@ -197,24 +193,24 @@ Allows for the organization of sounds within different groups
 * [CP_Sound_PauseGroup](Sound/#CP_Sound_PauseGroup)
 
 # CP_Vector
-A structure that holds two float values. Used for linear algebra, position values, or any purpose requiring two floats
+A structure that holds two float values. Used for linear algebra, position values, or any purpose requiring two floats.
 
 ## Example
 ```C
-void update() 
+void update()
 {
-  // create a position vec2
-  CP_Vector position;
- 
-  // set the position
-  position.x = 100;
-  position.y = 200;
- 
-  // scale the position by 1.5
-  position = CP_Vector_Scale(position, 1.5f);
- 
-  // draw a rectangle at the position
-  CP_Graphics_DrawRect(position[0], position[1], 50, 50);
+    // create a position vec2
+    CP_Vector position;
+
+    // set the position
+    position.x = 100;
+    position.y = 200;
+
+    // scale the position by 1.5
+    position = CP_Vector_Scale(position, 1.5f);
+
+    // draw a rectangle at the position
+    CP_Graphics_DrawRect(position[0], position[1], 50, 50);
 }
 ```
 ## Related
@@ -222,25 +218,25 @@ void update()
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Matrix
-A structure that holds 9 floats, used for linear algebra, transformations, or any other purpose requiring 9 floats
+A structure that holds 9 floats, used for linear algebra, transformations, or any other purpose requiring 9 floats.
 
 ## Example
 ```C
-void update() 
+void update()
 {
-  // create a transform and set it to initialized values
-  CP_Matrix transform = CP_Matrix_Identity();
- 
-  // make the matrix a translation transform by (100, 100)
-  transform = CP_Matrix_Translate((CP_Vector) { 100, 100 });
- 
-  // create a vec2 position
-  CP_Vector position;
-  position.x = 100;
-  position.y = 100;
- 
-  // apply that matrix to the point and store it in the position
-  position = CP_Matrix_MultiplyVector(transform, position);
+    // create a transform and set it to initialized values
+    CP_Matrix transform = CP_Matrix_Identity();
+
+    // make the matrix a translation transform by (100, 100)
+    transform = CP_Matrix_Translate((CP_Vector) { 100, 100 });
+
+    // create a vec2 position
+    CP_Vector position;
+    position.x = 100;
+    position.y = 100;
+
+    // apply that matrix to the point and store it in the position
+    position = CP_Matrix_MultiplyVector(transform, position);
 }
 ```
 
@@ -252,37 +248,37 @@ void update()
 An Enum used to check keyboard operations.
 
 ## Valid Enums
-* KEY_SPACE				
-* KEY_APOSTROPHE					
-* KEY_COMMA				
-* KEY_MINUS				
-* KEY_PERIOD					
-* KEY_SLASH				
-* KEY_0				
-* KEY_1					
-* KEY_2					
-* KEY_3						
-* KEY_4					
-* KEY_5				
-* KEY_6					
-* KEY_7					
-* KEY_8					
-* KEY_9					
-* KEY_SEMICOLON						
-* KEY_EQUAL					
+* KEY_SPACE
+* KEY_APOSTROPHE
+* KEY_COMMA
+* KEY_MINUS
+* KEY_PERIOD
+* KEY_SLASH
+* KEY_0
+* KEY_1
+* KEY_2
+* KEY_3
+* KEY_4
+* KEY_5
+* KEY_6
+* KEY_7
+* KEY_8
+* KEY_9
+* KEY_SEMICOLON
+* KEY_EQUAL
 * KEY_A
-* KEY_B		
-* KEY_C		
-* KEY_D		
-* KEY_E		
-* KEY_F		
-* KEY_G		
-* KEY_H		
-* KEY_I		
-* KEY_J		
-* KEY_K		
-* KEY_L		
-* KEY_M		
+* KEY_B
+* KEY_C
+* KEY_D
+* KEY_E
+* KEY_F
+* KEY_G
+* KEY_H
+* KEY_I
+* KEY_J
+* KEY_K
+* KEY_L
+* KEY_M
 * KEY_N
 * KEY_O
 * KEY_P
@@ -298,14 +294,14 @@ An Enum used to check keyboard operations.
 * KEY_Z
 * KEY_LEFT_BRACKET
 * KEY_BACKSLASH
-* KEY_RIGHT_BRACKET				
+* KEY_RIGHT_BRACKET
 * KEY_GRAVE_ACCENT
 * KEY_WORLD_1
 * KEY_WORLD_2
-* KEY_ESCAPE		     
-* KEY_ENTER		     
+* KEY_ESCAPE
+* KEY_ENTER
 * KEY_TAB
-* KEY_BACKSPACE	     
+* KEY_BACKSPACE
 * KEY_INSERT
 * KEY_DELETE
 * KEY_RIGHT
@@ -329,7 +325,7 @@ An Enum used to check keyboard operations.
 * KEY_F6
 * KEY_F7
 * KEY_F8
-* KEY_F9						
+* KEY_F9
 * KEY_F10
 * KEY_F11
 * KEY_F12
@@ -370,7 +366,7 @@ An Enum used to check keyboard operations.
 * KEY_RIGHT_SHIFT
 * KEY_RIGHT_CONTROL
 * KEY_RIGHT_ALT
-* KEY_RIGHT_SUPER	         
+* KEY_RIGHT_SUPER
 * KEY_MENU
 
 ## Related

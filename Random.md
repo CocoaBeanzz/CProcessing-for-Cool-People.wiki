@@ -1,6 +1,4 @@
-***COMPLETE***
-
-This section contains all functions relating to CP_Random
+This section contains all Random functions.
 
 # Table Of Contents
 * [CP_Random_GetBool](#CP_Random_GetBool)
@@ -14,7 +12,7 @@ This section contains all functions relating to CP_Random
 * [CP_Random_NoiseSeed](#CP_Random_NoiseSeed)
 
 # CP_Random_GetBool
-Returns a random TRUE or FALSE [CP_Bool](Types/#CP_Bool)
+Returns a random TRUE or FALSE [CP_Bool](Types/#CP_Bool).
 
 ## Function
 ```C
@@ -25,25 +23,21 @@ CP_Bool CP_Random_GetBool();
 This function has no parameters
 
 ### Return
-* [CP_Bool](Types/#CP_Bool) - either a TRUE or FALSE [CP_Bool](Types/#CP_Bool)
+* [CP_Bool](Types/#CP_Bool) - Will be randomly TRUE or FALSE.
 
 ## Example
 ```C
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  CP_Bool bool = CP_Random_GetBool();
+    CP_Bool bool = CP_Random_GetBool();
 }
 ```
 
 ## Related
 * [CP_Bool](Types/#CP_Bool)
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-
 
 # CP_Random_GetInt
-Returns a random unsigned integer
+Returns a random unsigned integer. The returned value will be between 0 and the maximum unsigned int value.
 
 ## Function
 ```C
@@ -54,24 +48,21 @@ unsigned int CP_Random_GetInt();
 This function has no parameters
 
 ### Return
-* unsigned int - a randomly valued int
+* unsigned int - The random value.
 
 ## Example
 ```C
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  unsigned int random_int = CP_Random_GetInt();
+    unsigned int random_int = CP_Random_GetInt();
 }
 ```
 
 ## Related
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-
+* [CP_Random_RangeInt](#CP_Random_RangeInt)
 
 # CP_Random_RangeInt
-Returns a random integer equal to or between the two given values
+Returns a random integer equal to or between the two given values.
 
 ## Function
 ```C
@@ -79,27 +70,25 @@ int CP_Random_RangeInt(int lowerbound, int higherbound);
 ```
 
 ### Parameters
-* lowerbound (unsigned int) - the lowerbound of the random number
-* higherbound (unsigned int) - the higherbound of the random number
+* lowerbound (unsigned int) - The minimum value of the random number.
+* higherbound (unsigned int) - The maximum value of the random number.
 
 ### Return
-* unsigned int - a randomly valued unsigned int equal to or between the given bounds
+* unsigned int - A randomly valued unsigned int equal to or between the given bounds.
 
 ## Example
 ```C
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  unsigned int random_int = CP_Random_RangeInt(100, 200);
+    unsigned int random_int = CP_Random_RangeInt(100, 200);
 }
 ```
 
 ## Related
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Random_GetInt](#CP_Random_GetInt)
 
 # CP_Random_GetFloat
-Returns a random float
+Returns a random float value from 0.0 to 1.0.
 
 ## Function
 ```C
@@ -110,24 +99,22 @@ float CP_Random_GetFloat();
 This function has no parameters
 
 ### Return
-* float - a randomly valued float
+* float - A randomly valued float between 0.0 and 1.0.
 
 ## Example
 ```C
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  float random_float = CP_Random_GetFloat();
+    float random_float = CP_Random_GetFloat();
 }
 ```
 
 ## Related
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Random_RangeFloat](#CP_Random_RangeFloat)
 
 
 # CP_Random_RangeFloat
-Returns a random float equal to or between the two given values
+Returns a random float equal to or between the two given values.
 
 ## Function
 ```C
@@ -135,28 +122,25 @@ float CP_Random_RangeFloat(float lowerbound, float higherbound);
 ```
 
 ### Parameters
-* lowerbound (float) - the lowerbound of the random number
-* higherbound (float) - the higherbound of the random number
+* lowerbound (float) - The minimum value of the random number.
+* higherbound (float) - The maximum value of the random number
 
 ### Return
-* float - a randomly valued float equal to or between the given bounds
+* float - A randomly valued float equal to or between the given bounds.
 
 ## Example
 ```C
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  float random_float = CP_Random_RangeFloat(50.6f, 60);
+    float random_float = CP_Random_RangeFloat(50.6f, 60);
 }
 ```
 
 ## Related
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-
+* [CP_Random_GetFloat](#CP_Random_GetFloat)
 
 # CP_Random_Seed
-Set the seed used for generating random numbers
+Set the seed used for generating random numbers.
 
 ## Function
 ```C
@@ -164,7 +148,7 @@ void CP_Random_Seed(int seed);
 ```
 
 ### Parameters
-* seed (int) - the seed that you want to give to the random number generator
+* seed (int) - The seed that you want to give to the random number generator.
 
 ### Return
 This function does not return anything
@@ -173,18 +157,15 @@ This function does not return anything
 ```C
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  CP_Random_Seed(5);
+     CP_Random_Seed(5);
 }
 ```
 
 ## Related
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
 
 # CP_Random_Gaussian
-Returns a normally distributed random value where the median is 0 and the standard deviation is 1. 
+Returns a normally distributed random value where the median is 0 and the standard deviation is 1.
 
 ## Function
 ```C
@@ -195,20 +176,17 @@ float CP_Random_Gaussian(void);
 This function does not have any parameters
 
 ### Return
-* float - the randomly distributed value
+* float - The randomly distributed value.
 
 ## Example
 ```C
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  float random_v = CP_Random_Gaussian();
+    float random_v = CP_Random_Gaussian();
 }
 ```
 
 ## Related
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
 
 # CP_Random_Noise
@@ -220,29 +198,27 @@ float CP_Random_Noise(float x, float y, float z);
 ```
 
 ### Parameters
-* x (float) - The x coordinate of the value
-* y (float) - The y coordinate of the value
-* z (float) - The z coordinate of the value
+* x (float) - The x coordinate of the value.
+* y (float) - The y coordinate of the value.
+* z (float) - The z coordinate of the value.
 
 ### Return
-* float - the smoothly distributed value
+* float - The smoothly distributed value.
 
 ## Example
 ```C
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  float random_noise = CP_Random_Noise(.3f, .4f, .5f);
+    float random_noise = CP_Random_Noise(.3f, .4f, .5f);
 }
 ```
 
 ## Related
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
+* [CP_Random_NoiseSeed](#CP_Random_NoiseSeed)
 
 
 # CP_Random_NoiseSeed
-Returns a smooth random value from 0.0 to 1.0 based on a three dimensional coordinate.
+Sets a seed value for the values returned by [CP_Random_Noise](#CP_Random_Noise).
 
 ## Function
 ```C
@@ -250,21 +226,18 @@ void CP_Random_NoiseSeed(int seed);
 ```
 
 ### Parameters
-* seed (int) - The seed to use when distributing noise values
+* seed (int) - The seed to use when distributing noise values.
 
 ### Return
-This function does not return anything
+This function does not return anything.
 
 ## Example
 ```C
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
-  CP_Random_NoiseSeed(129);
+    CP_Random_NoiseSeed(129);
 }
 ```
 
 ## Related
-* [CP_Color_Create](Color/#CP_Color_Create)
-* [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-
+* [CP_Random_Noise](#CP_Random_Noise)

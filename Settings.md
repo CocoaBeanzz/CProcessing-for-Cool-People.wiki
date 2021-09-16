@@ -1,6 +1,4 @@
-***COMPLETE***
-
-This section contains all functions relating to CP_Settings
+This section contains all Settings functions.
 
 # Table Of Contents
 * [CP_Settings_Fill](#CP_Settings_Fill)
@@ -31,7 +29,7 @@ This section contains all functions relating to CP_Settings
 
 
 # CP_Settings_Fill
-This function sets the color of the next drawn shape or text.
+This function sets the color of all subsequently drawn shapes or text.
 
 ## Function
 ```C
@@ -39,23 +37,23 @@ void CP_Settings_Fill(CP_Color c);
 ```
 
 ### Parameters
-* c - (CP_Color) the color of the next shape
+* c ([CP_Color](Types/#CP_Color)) - The color to use for shapes and text.
 
 ### Return
 This function does not return anything.
 
 ## Example
 ```C
-void update() 
+void update()
 {
-  // Create the color blue
-  CP_Color myColor = CP_Color_Create(0, 0, 255, 255);
+    // Create the color blue
+    CP_Color myColor = CP_Color_Create(0, 0, 255, 255);
 
-  // Set the shape color to blue
-  CP_Settings_Fill(myColor);
+    // Set the shape color to blue
+    CP_Settings_Fill(myColor);
 
-  // Draw a rectangle at the origin
-  CP_Graphics_DrawRect(0, 0, 10.0f, 10.0f);
+    // Draw a rectangle at the origin
+    CP_Graphics_DrawRect(0, 0, 10.0f, 10.0f);
 }
 ```
 
@@ -64,7 +62,7 @@ void update()
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Settings_NoFill
-This function draws the next shape without a fill color.
+This function will draw all subsequently drawn shapes without a fill color.
 
 ## Function
 ```C
@@ -79,13 +77,13 @@ This function does not return anything.
 
 ## Example
 ```C
-void update() 
+void update()
 {
-  // Do not fill the shape
-  CP_Settings_NoFill();
- 
-  // Draw a rectangle at the cursor position
-  CP_Graphics_DrawRect(mouseX, mouseY, 10.0f, 10.0f);
+    // Do not fill the shape
+    CP_Settings_NoFill();
+
+    // Draw a rectangle at the cursor position
+    CP_Graphics_DrawRect(mouseX, mouseY, 10.0f, 10.0f);
 }
 ```
 
@@ -93,7 +91,7 @@ void update()
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Settings_Stroke
-This function sets the color of the stroke for the next drawn shape.
+This function sets the color of the stroke for subsequently drawn shapes.
 
 ## Function
 ```C
@@ -101,7 +99,7 @@ void CP_Settings_Stroke(CP_Color c);
 ```
 
 ### Parameters
-* c - (CP_Color) the color to set the stroke to
+* c ([CP_Color](Types/#CP_Color)) - The color to set the stroke to.
 
 ### Return
 This function does not return anything.
@@ -110,25 +108,25 @@ This function does not return anything.
 ```C
 void update()
 {
-  // Create the color red
-  CP_Color myColor = CP_Color_Create(255, 0, 0, 255);
+    // Create the color red
+    CP_Color myColor = CP_Color_Create(255, 0, 0, 255);
 
-  // Set the stroke color to red
-  CP_Settings_Stroke(myColor);
+    // Set the stroke color to red
+    CP_Settings_Stroke(myColor);
 
-  // Draw a circle at the cursor position
-  CP_Graphics_DrawCircle(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 10.0f);
+    // Draw a circle at the cursor position
+    CP_Graphics_DrawCircle(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 10.0f);
 }
 ```
 
 ## Related
-* [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 * [CP_Color_Create](Color/#CP_Color_Create)
+* [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 * [CP_Input_GetMouseX](Input/#CP_Input_GetMouseX)
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
 
 # CP_Settings_NoStroke
-This function draws the next shape without a stroke.
+This function will draw all subsequently drawn shapes without a stroke.
 
 ## Function
 ```C
@@ -143,13 +141,13 @@ This function does not return anything.
 
 ## Example
 ```C
-void update() 
+void update()
 {
-  // Do not draw a stroke around the next shape
-  CP_Settings_NoStroke();
+    // Do not draw a stroke around the next shape
+    CP_Settings_NoStroke();
 
-  // Draw a circle at the cursor position
-  CP_Graphics_DrawCircle(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 10.0f);
+    // Draw a circle at the cursor position
+    CP_Graphics_DrawCircle(CP_Input_GetMouseX(), CP_Input_GetMouseY(), 10.0f);
 }
 ```
 
@@ -159,7 +157,7 @@ void update()
 * [CP_Input_GetMouseY](Input/#CP_Input_GetMouseY)
 
 # CP_Settings_StrokeWeight
-This function modifies the thickness of the next drawn shape's stroke.
+This function modifies the thickness of all subsequently drawn shapes' stroke.
 
 ## Function
 ```C
@@ -167,20 +165,20 @@ void CP_Settings_StrokeWeight(float weight);
 ```
 
 ### Parameters
-* width - (float) the thickness to set the stroke to
+* width (float) - The thickness to set the stroke to.
 
 ### Return
 This function does not return anything.
 
 ## Example
 ```C
-void update() 
+void update()
 {
-  // Sets the stroke of the next drawn shape to 1
-  CP_Settings_StrokeWeight(1.0f);
+    // Sets the stroke of the next drawn shape to 1
+    CP_Settings_StrokeWeight(1.0f);
 
-  // Draw a circle at the origin
-  CP_Graphics_DrawCircle(0, 0, 10.0f);
+    // Draw a circle at the origin
+    CP_Graphics_DrawCircle(0, 0, 10.0f);
 }
 ```
 
@@ -196,7 +194,7 @@ void CP_Settings_Tint(CP_Color c);
 ```
 
 ### Parameters
-* c - (CP_Color) The color that will be overlaid on the screen.
+* c ([CP_Color](Types/#CP_Color)) - The color that will be overlaid on the screen.
 
 ### Return
 This function does not return anything.
@@ -205,17 +203,17 @@ This function does not return anything.
 ```C
 void init()
 {
-  // Set the tint to partially transparent green
-  CP_Settings_Tint(CP_Color_Create(0, 255, 0, 150));
-  
-  // Set the fill color to white
-  CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+    // Set the tint to partially transparent green
+    CP_Settings_Tint(CP_Color_Create(0, 255, 0, 150));
+
+    // Set the fill color to white
+    CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 }
 
 void update()
 {
-  // Draw a white circle. It will look green because of the tint color.
-  CP_Graphics_DrawCircle(200, 200, 100);
+    // Draw a white circle. It will look green because of the tint color.
+    CP_Graphics_DrawCircle(200, 200, 100);
 }
 ```
 
@@ -242,22 +240,20 @@ This function does not return anything.
 ```C
 void init()
 {
-  // Set the tint to partially transparent green
-  CP_Settings_Tint(CP_Color_Create(0, 255, 0, 150));
-  
-  // Set the fill color to white
-  CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+    // Set the tint to partially transparent green
+    CP_Settings_Tint(CP_Color_Create(0, 255, 0, 150));
+
+    // Set the fill color to white
+    CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 }
 
 void update()
 {
-  // Remove the tint color when the mouse is clicked
-  if (CP_Input_MouseClicked())
-  {
-    CP_Settings_NoTint();
-  }
-  
-  CP_Graphics_DrawCircle(200, 200, 100);
+    // Remove the tint color when the mouse is clicked
+    if (CP_Input_MouseClicked())
+        CP_Settings_NoTint();
+
+    CP_Graphics_DrawCircle(200, 200, 100);
 }
 ```
 
@@ -268,7 +264,7 @@ void update()
 * [CP_Graphics_DrawCircle](Graphics/#CP_Graphics_DrawCircle)
 
 # CP_Settings_AntiAlias
-This function allows you to turn anti-aliasing on or off. When on, everything drawn on screen will have the edges slightly smoothed. Note: The default behavior if this function is not called is to have anti-aliasing turned on.
+This function allows you to turn anti-aliasing on or off. When on, everything drawn on screen will have the edges slightly smoothed. The default behavior if this function is not called is to have anti-aliasing turned on.
 
 ## Function
 ```C
@@ -276,7 +272,7 @@ void CP_Settings_AntiAlias(CP_BOOL antiAlias);
 ```
 
 ### Parameters
-* antiAlias - (CP_BOOL) The TRUE or FALSE variable that sets whether anti-aliasing is on or not.
+* antiAlias ([CP_BOOL](Types/#CP_BOOL)) - The TRUE or FALSE variable that sets whether anti-aliasing is on or not.
 
 ### Return
 This function does not return anything.
@@ -285,16 +281,16 @@ This function does not return anything.
 ```C
 void update()
 {
-  // Turn anti-aliasing on when the mouse is single-clicked
-  if (CP_Input_MouseClicked())
-  {
-    CP_Settings_AntiAlias(TRUE);
-  }
-  // Turn anti-aliasing off when the mouse is double-clicked
-  if (CP_Input_MouseDoubleClicked())
-  {
-    CP_Settings_AntiAlias(FALSE);
-  }
+    // Turn anti-aliasing on when the mouse is single-clicked
+    if (CP_Input_MouseClicked())
+    {
+        CP_Settings_AntiAlias(TRUE);
+    }
+    // Turn anti-aliasing off when the mouse is double-clicked
+    if (CP_Input_MouseDoubleClicked())
+    {
+        CP_Settings_AntiAlias(FALSE);
+    }
 }
 ```
 
@@ -311,7 +307,7 @@ void CP_Settings_LineCapMode(CP_LINE_CAP_MODE capMode);
 ```
 
 ### Parameters
-* capMode - ([CP_LINE_CAP_MODE](Types/#CP_LINE_CAP_MODE)) The mode to use for drawing the end of lines.
+* capMode ([CP_LINE_CAP_MODE](Types/#CP_LINE_CAP_MODE)) - The mode to use for drawing the end of lines.
 
 ### Return
 This function does not return anything.
@@ -320,18 +316,18 @@ This function does not return anything.
 ```C
 void update()
 {
-  if (CP_Input_KeyTriggered(KEY_1))
-  {
-    CP_Settings_LineCapMode(CP_LINE_CAP_BUTT);
-  }
-  else if (CP_Input_KeyTriggered(KEY_2))
-  {
-    CP_Settings_LineCapMode(CP_LINE_CAP_ROUND);
-  }
-  else if (CP_Input_KeyTriggered(KEY_3))
-  {
-    CP_Settings_LineCapMode(CP_LINE_CAP_SQUARE);
-  }
+    if (CP_Input_KeyTriggered(KEY_1))
+    {
+        CP_Settings_LineCapMode(CP_LINE_CAP_BUTT);
+    }
+    else if (CP_Input_KeyTriggered(KEY_2))
+    {
+        CP_Settings_LineCapMode(CP_LINE_CAP_ROUND);
+    }
+    else if (CP_Input_KeyTriggered(KEY_3))
+    {
+        CP_Settings_LineCapMode(CP_LINE_CAP_SQUARE);
+    }
 }
 ```
 
@@ -347,24 +343,24 @@ void CP_Settings_LineJointMode(CP_LINE_JOINT_MODE jointMode);
 ```
 
 ### Parameters
-* jointMode - ([CP_LINE_JOINT_MODE](Types/#CP_LINE_JOINT_MODE)) The mode to use for drawing corners.
+* jointMode ([CP_LINE_JOINT_MODE](Types/#CP_LINE_JOINT_MODE)) - The mode to use for drawing corners.
 
 ## Example
 ```C
 void update()
 {
-  if (CP_Input_KeyTriggered(KEY_1))
-  {
-    CP_Settings_LineJointMode(CP_LINE_JOINT_ROUND);
-  }
-  else if (CP_Input_KeyTriggered(KEY_2))
-  {
-    CP_Settings_LineJointMode(CP_LINE_JOINT_BEVEL);
-  }
-  else if (CP_Input_KeyTriggered(KEY_3))
-  {
-    CP_Settings_LineJointMode(CP_LINE_JOINT_MITER);
-  }
+    if (CP_Input_KeyTriggered(KEY_1))
+    {
+        CP_Settings_LineJointMode(CP_LINE_JOINT_ROUND);
+    }
+    else if (CP_Input_KeyTriggered(KEY_2))
+    {
+        CP_Settings_LineJointMode(CP_LINE_JOINT_BEVEL);
+    }
+    else if (CP_Input_KeyTriggered(KEY_3))
+    {
+        CP_Settings_LineJointMode(CP_LINE_JOINT_MITER);
+    }
 }
 ```
 
@@ -380,14 +376,14 @@ void CP_Settings_RectMode(CP_POSITION_MODE mode);
 ```
 
 ### Parameters
-mode - This is one of the [CP_POSITION_MODE](Types/#CP_POSITION_MODE) values.
+mode ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) - The mode to use for where rectangles are drawn.
 
 ### Return
 This function does not return anything.
 
 ## Example
 ```C
-void update() 
+void update()
 {
     // set the background color to gray
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
@@ -418,14 +414,14 @@ void CP_Settings_EllipseMode(CP_POSITION_MODE mode);
 ```
 
 ### Parameters
-mode - This is one of the [CP_POSITION_MODE](Types/#CP_POSITION_MODE) values.
+mode ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) - The mode to use for where elipses are drawn.
 
 ### Return
 This function does not return anything.
 
 ## Example
 ```C
-void update() 
+void update()
 {
     // set the background color to gray
     CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 200, 255));
@@ -456,7 +452,7 @@ void CP_Settings_ImageMode(CP_POSITION_MODE mode);
 ```
 
 ### Parameters
-* mode - ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) The mode to draw images with.
+mode ([CP_POSITION_MODE](Types/#CP_POSITION_MODE)) - The mode to use when drawing images.
 
 ### Return
 This function does not return anything.
@@ -467,16 +463,16 @@ CP_Image justin_face;
 
 void init()
 {
-  justin_face = CP_Image_Load("./Assets/justin1.png");
-  CP_Settings_ImageMode(CP_POSITION_CORNER);
+    justin_face = CP_Image_Load("./Assets/justin1.png");
+    CP_Settings_ImageMode(CP_POSITION_CORNER);
 }
 
 float rotation = 0;
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
-  CP_Image_DrawAdvanced(justin_face, CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100, 150, 255, rotation);
-  rotation++;
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    CP_Image_DrawAdvanced(justin_face, CP_Input_GetMouseX(), CP_Input_GetMouseY(), 100, 150, 255, rotation);
+    rotation++;
 }
 ```
 
@@ -497,7 +493,7 @@ void CP_Settings_BlendMode(CP_BLEND_MODE blendMode);
 ```
 
 ### Parameters
-* blendMode - ([CP_BLEND_MODE](Types/#CP_BLEND_MODE)) The new blend mode to set the program to.
+* blendMode ([CP_BLEND_MODE](Types/#CP_BLEND_MODE)) - The new blend mode to set the program to.
 
 ### Return
 This function does not return anything.
@@ -506,22 +502,22 @@ This function does not return anything.
 ```C
 void update()
 {
-  // Toggle between two blend modes 
-	if (CP_Input_KeyTriggered(KEY_1))
-		CP_Settings_BlendMode(CP_BLEND_MULTIPLY);
-	else if (CP_Input_KeyTriggered(KEY_2))
-		CP_Settings_BlendMode(CP_BLEND_ALPHA);
+    // Toggle between two blend modes
+    if (CP_Input_KeyTriggered(KEY_1))
+        CP_Settings_BlendMode(CP_BLEND_MULTIPLY);
+    else if (CP_Input_KeyTriggered(KEY_2))
+        CP_Settings_BlendMode(CP_BLEND_ALPHA);
 
-	// Set the background color
-	CP_Graphics_ClearBackground(CP_Color_Create(245, 240, 176, 255));
+    // Set the background color
+    CP_Graphics_ClearBackground(CP_Color_Create(245, 240, 176, 255));
 
-	// Draw a green circle
-	CP_Settings_Fill(CP_Color_Create(102, 186, 125, 255));
-	CP_Graphics_DrawCircle(100, 200, 150);
+    // Draw a green circle
+    CP_Settings_Fill(CP_Color_Create(102, 186, 125, 255));
+    CP_Graphics_DrawCircle(100, 200, 150);
 
-	// Draw an overlapping blue circle
-	CP_Settings_Fill(CP_Color_Create(100, 150, 237, 255));
-	CP_Graphics_DrawCircle(200, 200, 150);
+    // Draw an overlapping blue circle
+    CP_Settings_Fill(CP_Color_Create(100, 150, 237, 255));
+    CP_Graphics_DrawCircle(200, 200, 150);
 }
 ```
 
@@ -541,7 +537,7 @@ void CP_Settings_ImageFilterMode(CP_IMAGE_FILTER_MODE filterMode);
 ```
 
 ### Paramters
-* filterMode - ([CP_IMAGE_FILTER_MODE](Types/#CP_IMAGE_FILTER_MODE)) The mode to use when anti-aliasing.
+* filterMode ([CP_IMAGE_FILTER_MODE](Types/#CP_IMAGE_FILTER_MODE)) - The mode to use when anti-aliasing.
 
 ### Return
 This function does not return anything.
@@ -550,18 +546,18 @@ This function does not return anything.
 ```C
 void update()
 {
-  // Toggle between modes 
-	if (CP_Input_KeyTriggered(KEY_1))
-		CP_Settings_ImageFilterMode(CP_IMAGE_FILTER_NEAREST);
-	else if (CP_Input_KeyTriggered(KEY_2))
-		CP_Settings_ImageFilterMode(CP_IMAGE_FILTER_LINEAR);
+    // Toggle between modes
+    if (CP_Input_KeyTriggered(KEY_1))
+        CP_Settings_ImageFilterMode(CP_IMAGE_FILTER_NEAREST);
+    else if (CP_Input_KeyTriggered(KEY_2))
+        CP_Settings_ImageFilterMode(CP_IMAGE_FILTER_LINEAR);
 
-	// Set the background color
-	CP_Graphics_ClearBackground(CP_Color_Create(245, 240, 176, 255));
+    // Set the background color
+    CP_Graphics_ClearBackground(CP_Color_Create(245, 240, 176, 255));
 
-	// Draw a green circle
-	CP_Settings_Fill(CP_Color_Create(102, 186, 125, 255));
-	CP_Graphics_DrawCircle(100, 100, 150);
+    // Draw a green circle
+    CP_Settings_Fill(CP_Color_Create(102, 186, 125, 255));
+    CP_Graphics_DrawCircle(100, 100, 150);
 }
 ```
 
@@ -581,7 +577,7 @@ void CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_MODE wrapMode);
 ```
 
 ### Paramters
-* wrapMode - ([CP_IMAGE_WRAP_MODE](Types/#CP_IMAGE_WRAP_MODE)) The mode to use for texture wrapping.
+* wrapMode ([CP_IMAGE_WRAP_MODE](Types/#CP_IMAGE_WRAP_MODE)) - The mode to use for texture wrapping.
 
 ### Return
 This function does not return anything.
@@ -596,32 +592,32 @@ float halfHeight;
 
 void init()
 {
-  image = CP_Image_Load("./Assets/Sunflower.png");
-	imageWidth = CP_Image_GetWidth(image);
-	imageHeight = CP_Image_GetHeight(image);
-  halfHeight = imageHeight * 0.5f;
-  halfWidth = imageWidth * 0.5f;
+    image = CP_Image_Load("./Assets/Sunflower.png");
+    imageWidth = CP_Image_GetWidth(image);
+    imageHeight = CP_Image_GetHeight(image);
+    halfHeight = imageHeight * 0.5f;
+    halfWidth = imageWidth * 0.5f;
 }
 
 void update()
 {
-  CP_Graphics_ClearBackground(CP_Color_Create(100, 200, 250, 150));
-  
-  // Draw the image at (150, 150), 300 wide by 80 tall, and sample the texture
-  // starting at the center of the image (half the width and half the height from the top left corner)
-  // and ending half the width past the right edge and half the height past the bottom edge.
-  // By default this will display the bottom right quarter of the image.
-  CP_Image_DrawSubImage(image, 150, 150, 300, 80, halfWidth, halfHeight, imageWidth + halfWidth, imageHeight + halfHeight, 255);
-  
-  // Toggle between different modes with the number keys
-  if (CP_Input_KeyTriggered(KEY_1))
-    CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_CLAMP);
-  else if (CP_Input_KeyTriggered(KEY_2))
-    CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_CLAMP_EDGE);
-  else if (CP_Input_KeyTriggered(KEY_3))
-    CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_REPEAT);
-  else if (CP_Input_KeyTriggered(KEY_4))
-    CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_MIRROR);
+    CP_Graphics_ClearBackground(CP_Color_Create(100, 200, 250, 150));
+
+    // Draw the image at (150, 150), 300 wide by 80 tall, and sample the texture
+    // starting at the center of the image (half the width and half the height from the top left corner)
+    // and ending half the width past the right edge and half the height past the bottom edge.
+    // By default this will display the bottom right quarter of the image.
+    CP_Image_DrawSubImage(image, 150, 150, 300, 80, halfWidth, halfHeight, imageWidth + halfWidth, imageHeight + halfHeight, 255);
+
+    // Toggle between different modes with the number keys
+    if (CP_Input_KeyTriggered(KEY_1))
+        CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_CLAMP);
+    else if (CP_Input_KeyTriggered(KEY_2))
+        CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_CLAMP_EDGE);
+    else if (CP_Input_KeyTriggered(KEY_3))
+        CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_REPEAT);
+    else if (CP_Input_KeyTriggered(KEY_4))
+        CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_MIRROR);
 }
 ```
 
@@ -631,7 +627,7 @@ void update()
 * [CP_Input_KeyTriggered](Input/#CP_Input_KeyTriggered)
 
 # CP_Settings_TextSize
-Sets the size of text displayed using [CP_Font_DrawText](Font/#CP_Font_DrawText). 
+Sets the size of text displayed using [CP_Font_DrawText](Font/#CP_Font_DrawText).
 
 ## Function
 ```C
@@ -639,7 +635,7 @@ void CP_Settings_TextSize(float size);
 ```
 
 ### Parameters
-* size - (float) The size to draw the text at.
+* size (float) - The size to draw the text at.
 
 ### Return
 This function does not return anything.
@@ -650,28 +646,28 @@ float textSize;
 
 void init()
 {
-  textSize = 20.0f;
-	CP_Settings_TextSize(textSize);
+    textSize = 20.0f;
+    CP_Settings_TextSize(textSize);
 }
 
 void update()
 {
-  // Clear the screen
-  CP_Graphics_ClearBackground(CP_Color_Create(100, 200, 250, 150));
-	// Display some text at (100, 100)
-	CP_Font_DrawText("Testing", 100, 100);
+    // Clear the screen
+    CP_Graphics_ClearBackground(CP_Color_Create(100, 200, 250, 150));
+    // Display some text at (100, 100)
+    CP_Font_DrawText("Testing", 100, 100);
 
-  // Increase and decrease the size of the text using the arrow keys
-	if (CP_Input_KeyTriggered(KEY_UP))
-	{
-		textSize += 5.0f;
-		CP_Settings_TextSize(textSize);
-	}
-	else if (CP_Input_KeyTriggered(KEY_DOWN))
-	{
-		textSize -= 5.0f;
-		CP_Settings_TextSize(textSize);
-	}
+    // Increase and decrease the size of the text using the arrow keys
+    if (CP_Input_KeyTriggered(KEY_UP))
+    {
+        textSize += 5.0f;
+        CP_Settings_TextSize(textSize);
+    }
+    else if (CP_Input_KeyTriggered(KEY_DOWN))
+    {
+        textSize -= 5.0f;
+        CP_Settings_TextSize(textSize);
+    }
 }
 ```
 
@@ -690,8 +686,8 @@ void CP_Settings_TextAlignment(CP_TEXT_ALIGN_HORIZONTAL h, CP_TEXT_ALIGN_VERTICA
 ```
 
 ### Parameters
-* h - ([CP_TEXT_ALIGN_HORIZONTAL](Types/#CP_TEXT_ALIGN_HORIZONTAL)) The horizontal alignment setting.
-* v - ([CP_TEXT_ALIGN_VERTICAL](Types/#CP_TEXT_ALIGN_VERTICAL)) The vertical alignment setting.
+* h ([CP_TEXT_ALIGN_HORIZONTAL](Types/#CP_TEXT_ALIGN_HORIZONTAL)) - The horizontal alignment setting.
+* v ([CP_TEXT_ALIGN_VERTICAL](Types/#CP_TEXT_ALIGN_VERTICAL)) - The vertical alignment setting.
 
 ### Return
 This function does not return anything.
@@ -703,38 +699,38 @@ CP_TEXT_ALIGN_VERTICAL vertical = CP_TEXT_ALIGN_V_BASELINE;
 
 void update()
 {
-  // Clear the background
-	CP_Graphics_ClearBackground(CP_Color_Create(100, 200, 250, 150));
+    // Clear the background
+    CP_Graphics_ClearBackground(CP_Color_Create(100, 200, 250, 150));
 
-	// Draw lines that cross at (100, 100)
-	CP_Settings_Stroke(CP_Color_Create(70, 93, 130, 255));
-	CP_Settings_StrokeWeight(1.0f);
-	CP_Graphics_DrawLine(0, 100, (float)CP_System_GetDisplayWidth(), 100);
-	CP_Graphics_DrawLine(100, 0, 100, (float)CP_System_GetDisplayHeight());
+    // Draw lines that cross at (100, 100)
+    CP_Settings_Stroke(CP_Color_Create(70, 93, 130, 255));
+    CP_Settings_StrokeWeight(1.0f);
+    CP_Graphics_DrawLine(0, 100, (float)CP_System_GetDisplayWidth(), 100);
+    CP_Graphics_DrawLine(100, 0, 100, (float)CP_System_GetDisplayHeight());
 
-	// Draw some text at (100, 100)
-	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("Testing", 100, 100);
+    // Draw some text at (100, 100)
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText("Testing", 100, 100);
 
-	// Toggle between the horizontal alignment settings with A B C
-	if (CP_Input_KeyTriggered(KEY_A))
-		horizontal = CP_TEXT_ALIGN_H_LEFT;
-	else if (CP_Input_KeyTriggered(KEY_B))
-		horizontal = CP_TEXT_ALIGN_H_CENTER;
-	else if (CP_Input_KeyTriggered(KEY_C))
-		horizontal = CP_TEXT_ALIGN_H_RIGHT;
+    // Toggle between the horizontal alignment settings with A B C
+    if (CP_Input_KeyTriggered(KEY_A))
+        horizontal = CP_TEXT_ALIGN_H_LEFT;
+    else if (CP_Input_KeyTriggered(KEY_B))
+        horizontal = CP_TEXT_ALIGN_H_CENTER;
+    else if (CP_Input_KeyTriggered(KEY_C))
+        horizontal = CP_TEXT_ALIGN_H_RIGHT;
 
-	// Toggle between the vertical alignment settings with 1 2 3 4
-	if (CP_Input_KeyTriggered(KEY_1))
-		vertical = CP_TEXT_ALIGN_V_TOP;
-	else if (CP_Input_KeyTriggered(KEY_2))
-		vertical = CP_TEXT_ALIGN_V_MIDDLE;
-	else if (CP_Input_KeyTriggered(KEY_3))
-		vertical = CP_TEXT_ALIGN_V_BOTTOM;
-	else if (CP_Input_KeyTriggered(KEY_4))
-		vertical = CP_TEXT_ALIGN_V_BASELINE;
-  
-  CP_Settings_TextAlignment(horizontal, vertical);
+    // Toggle between the vertical alignment settings with 1 2 3 4
+    if (CP_Input_KeyTriggered(KEY_1))
+        vertical = CP_TEXT_ALIGN_V_TOP;
+    else if (CP_Input_KeyTriggered(KEY_2))
+        vertical = CP_TEXT_ALIGN_V_MIDDLE;
+    else if (CP_Input_KeyTriggered(KEY_3))
+        vertical = CP_TEXT_ALIGN_V_BOTTOM;
+    else if (CP_Input_KeyTriggered(KEY_4))
+        vertical = CP_TEXT_ALIGN_V_BASELINE;
+
+    CP_Settings_TextAlignment(horizontal, vertical);
 }
 ```
 
@@ -759,8 +755,8 @@ void CP_Settings_Scale(float xScale, float yScale);
 ```
 
 ### Parameters
-* xScale - (float) The value to scale the canvas by horizontally.
-* yScale - (float) The value to scale the canvas by vertically.
+* xScale (float) - The value to scale the canvas by horizontally.
+* yScale (float) - The value to scale the canvas by vertically.
 
 ### Return
 This function does not return anything.
@@ -771,45 +767,45 @@ float scale = 1.0f;
 
 void update()
 {
-  // Get the change in the mouse wheel
-	float wheel = CP_Input_MouseWheel();
-	// If the wheel was moved up, increase the scale value
-	if (wheel > 0)
-		scale += 0.05f;
-	// If it was moved down, reduce the scale value
-	else if (wheel < 0)
-		scale -= 0.05f;
+    // Get the change in the mouse wheel
+    float wheel = CP_Input_MouseWheel();
+    // If the wheel was moved up, increase the scale value
+    if (wheel > 0)
+        scale += 0.05f;
+    // If it was moved down, reduce the scale value
+    else if (wheel < 0)
+        scale -= 0.05f;
 
-	// Make sure the scale value isn't negative or zero
-	if (scale < 0.01f)
-		scale = 0.01f;
+    // Make sure the scale value isn't negative or zero
+    if (scale < 0.01f)
+        scale = 0.01f;
 
-	// Set the scale
-	CP_Settings_Scale(scale, scale);
+    // Set the scale
+    CP_Settings_Scale(scale, scale);
 
-	// Clear the background
-	CP_Graphics_ClearBackground(CP_Color_Create(53, 84, 52, 150));
-	// Draw a rectangle
-	CP_Graphics_DrawRect(100, 100, 150, 100);
+    // Clear the background
+    CP_Graphics_ClearBackground(CP_Color_Create(53, 84, 52, 150));
+    // Draw a rectangle
+    CP_Graphics_DrawRect(100, 100, 150, 100);
 }
 ```
 
 ## Related
 * [CP_Input_MouseWheel](Input/#CP_Input_MouseWheel)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Settings_Rotate
-Rotates the whole canvas about the upper left corner of the window by the input degrees. Note: This function must be called every frame before you draw to the screen.
+Rotates the whole canvas around the upper left corner of the window by the input degrees. Note: This function must be called every frame before you draw to the screen.
 
 ## Function
-```C 
+```C
 void CP_Settings_Rotate(float degrees);
 ```
 
 ### Parameters
-* degrees - (float) The number of degrees to rotate the canvas by.
+* degrees (float) - The number of degrees to rotate the canvas by.
 
 ### Return
 This function does not return anything.
@@ -820,30 +816,30 @@ float degrees = 0.0f;
 
 void update()
 {
-  // Get the change in the mouse wheel
-	float wheel = CP_Input_MouseWheel();
-	// If the wheel was moved up, increase the rotation degrees
-	if (wheel > 0)
-		degrees += 3.0f;
-	// If it was moved down, reduce the rotation degrees
-	else if (wheel < 0)
-		degrees -= 3.0f;
+    // Get the change in the mouse wheel
+    float wheel = CP_Input_MouseWheel();
+    // If the wheel was moved up, increase the rotation degrees
+    if (wheel > 0)
+        degrees += 3.0f;
+    // If it was moved down, reduce the rotation degrees
+    else if (wheel < 0)
+        degrees -= 3.0f;
 
-	// Set the rotation
-	CP_Settings_Rotate(degrees);
+    // Set the rotation
+    CP_Settings_Rotate(degrees);
 
-	// Clear the background
-	CP_Graphics_ClearBackground(CP_Color_Create(66, 27, 64, 150));
-	// Draw a rectangle
-	CP_Graphics_DrawRect(100, 100, 150, 100);
+    // Clear the background
+    CP_Graphics_ClearBackground(CP_Color_Create(66, 27, 64, 150));
+    // Draw a rectangle
+    CP_Graphics_DrawRect(100, 100, 150, 100);
 }
 ```
 
 ## Related
 * [CP_Input_MouseWheel](Input/#CP_Input_MouseWheel)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Settings_Translate
 This function moves the canvas from its current center by the provided X and Y values. Note: This function must be called every frame before you draw to the screen.
@@ -854,8 +850,8 @@ void CP_Settings_Translate(float x, float y);
 ```
 
 ### Parameters
-* x - (float) The distance to move the canvas in the horizontal direction.
-* y - (float) The distance to move the canvas in the vertical direction.
+* x (float) - The distance to move the canvas in the horizontal direction.
+* y (float) - The distance to move the canvas in the vertical direction.
 
 ### Return
 This function does not return anything.
@@ -867,30 +863,30 @@ float yTx = 0.0f;
 
 void update()
 {
-  // Change the translation values with the arrow keys
-  if (CP_Input_KeyDown(KEY_UP))
-		yTx -= 5.0f;
-	else if (CP_Input_KeyDown(KEY_DOWN))
-		yTx += 5.0f;
-	if (CP_Input_KeyDown(KEY_LEFT))
-		xTx -= 5.0f;
-	else if (CP_Input_KeyDown(KEY_RIGHT))
-		xTx += 5.0f;
+    // Change the translation values with the arrow keys
+    if (CP_Input_KeyDown(KEY_UP))
+        yTx -= 5.0f;
+    else if (CP_Input_KeyDown(KEY_DOWN))
+        yTx += 5.0f;
+    if (CP_Input_KeyDown(KEY_LEFT))
+        xTx -= 5.0f;
+    else if (CP_Input_KeyDown(KEY_RIGHT))
+        xTx += 5.0f;
 
-  // Apply the translation values to the canvas
-	CP_Settings_Translate(xTx, yTx);
+    // Apply the translation values to the canvas
+    CP_Settings_Translate(xTx, yTx);
 
-	CP_Graphics_ClearBackground(CP_Color_Create(99, 51, 68, 150));
-	CP_Graphics_DrawRect(100, 100, 150, 100);
-	CP_Graphics_DrawCircle(180, 220, 100);
+    CP_Graphics_ClearBackground(CP_Color_Create(99, 51, 68, 150));
+    CP_Graphics_DrawRect(100, 100, 150, 100);
+    CP_Graphics_DrawCircle(180, 220, 100);
 }
 ```
 
 ## Related
 * [CP_Input_KeyDown](Input/#CP_Input_KeyDown)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
-* [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
+* [CP_Color_Create](Color/#CP_Color_Create)
 
 # CP_Settings_ApplyMatrix
 Multiplies the current camera transform matrix with the an input matrix.
@@ -901,7 +897,7 @@ void CP_Settings_ApplyMatrix(CP_Matrix m);
 ```
 
 ### Parameters
-* m - ([CP_Matrix](Types/#CP_Matrix)) The matrix to apply to the camera transform.
+* m ([CP_Matrix](Types/#CP_Matrix)) - The matrix to apply to the camera transform.
 
 ### Return
 This function does not return anything.
@@ -910,42 +906,42 @@ This function does not return anything.
 ```C
 void init()
 {
-  CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Settings_NoStroke();
+    CP_Settings_RectMode(CP_POSITION_CENTER);
+    CP_Settings_NoStroke();
 }
 
 void update()
 {
-  // Clear the background
-	CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    // Clear the background
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-	// Reset the transform matrix
-	CP_Settings_ResetMatrix();
+    // Reset the transform matrix
+    CP_Settings_ResetMatrix();
 
-	// The position of the rectangle we are drawing
-	CP_Vector position = CP_Vector_Set(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.5f);
+    // The position of the rectangle we are drawing
+    CP_Vector position = CP_Vector_Set(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.5f);
 
-	// Create a transform matrix
-	CP_Matrix scale = CP_Matrix_Scale(CP_Vector_Set(150, 100));
-	CP_Matrix translate = CP_Matrix_Translate(position);
-	CP_Matrix rotate = CP_Matrix_Rotate(45.0f);
+    // Create a transform matrix
+    CP_Matrix scale = CP_Matrix_Scale(CP_Vector_Set(150, 100));
+    CP_Matrix translate = CP_Matrix_Translate(position);
+    CP_Matrix rotate = CP_Matrix_Rotate(45.0f);
 
-	// Combine transform (translate * rotation * scale)
-	CP_Matrix transform = CP_Matrix_Multiply(translate, CP_Matrix_Multiply(rotate, scale));
+    // Combine transform (translate * rotation * scale)
+    CP_Matrix transform = CP_Matrix_Multiply(translate, CP_Matrix_Multiply(rotate, scale));
 
-	// Set the camera transform to the created matrix
-	CP_Settings_ApplyMatrix(transform);
+    // Set the camera transform to the created matrix
+    CP_Settings_ApplyMatrix(transform);
 
-	// Draw a blue rectangle that has been transformed
-	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255));
-	CP_Graphics_DrawRect(0, 0, 1, 1);
+    // Draw a blue rectangle that has been transformed
+    CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255));
+    CP_Graphics_DrawRect(0, 0, 1, 1);
 
-	// Reset the transform matrix to the identity matrix
-	CP_Settings_ResetMatrix();
+    // Reset the transform matrix to the identity matrix
+    CP_Settings_ResetMatrix();
 
-	// Draw a red box in the center of the screen
-	CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
-	CP_Graphics_DrawRect(position.x, position.y, 50, 50);
+    // Draw a red box in the center of the screen
+    CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
+    CP_Graphics_DrawRect(position.x, position.y, 50, 50);
 }
 ```
 
@@ -982,42 +978,42 @@ This function does not return anything.
 ```C
 void init()
 {
-  CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Settings_NoStroke();
+    CP_Settings_RectMode(CP_POSITION_CENTER);
+    CP_Settings_NoStroke();
 }
 
 void update()
 {
-  // Clear the background
-	CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    // Clear the background
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-	// Reset the transform matrix
-	CP_Settings_ResetMatrix();
+    // Reset the transform matrix
+    CP_Settings_ResetMatrix();
 
-	// The position of the rectangle we are drawing
-	CP_Vector position = CP_Vector_Set(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.5f);
+    // The position of the rectangle we are drawing
+    CP_Vector position = CP_Vector_Set(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.5f);
 
-	// Create a transform matrix
-	CP_Matrix scale = CP_Matrix_Scale(CP_Vector_Set(150, 100));
-	CP_Matrix translate = CP_Matrix_Translate(position);
-	CP_Matrix rotate = CP_Matrix_Rotate(45.0f);
+    // Create a transform matrix
+    CP_Matrix scale = CP_Matrix_Scale(CP_Vector_Set(150, 100));
+    CP_Matrix translate = CP_Matrix_Translate(position);
+    CP_Matrix rotate = CP_Matrix_Rotate(45.0f);
 
-	// Combine transform (translate * rotation * scale)
-	CP_Matrix transform = CP_Matrix_Multiply(translate, CP_Matrix_Multiply(rotate, scale));
+    // Combine transform (translate * rotation * scale)
+    CP_Matrix transform = CP_Matrix_Multiply(translate, CP_Matrix_Multiply(rotate, scale));
 
-	// Set the camera transform to the created matrix
-	CP_Settings_ApplyMatrix(transform);
+    // Set the camera transform to the created matrix
+    CP_Settings_ApplyMatrix(transform);
 
-	// Draw a blue rectangle that has been transformed
-	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255));
-	CP_Graphics_DrawRect(0, 0, 1, 1);
+    // Draw a blue rectangle that has been transformed
+    CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255));
+    CP_Graphics_DrawRect(0, 0, 1, 1);
 
-	// Reset the transform matrix to the identity matrix
-	CP_Settings_ResetMatrix();
+    // Reset the transform matrix to the identity matrix
+    CP_Settings_ResetMatrix();
 
-	// Draw a red box in the center of the screen
-	CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
-	CP_Graphics_DrawRect(position.x, position.y, 50, 50);
+    // Draw a red box in the center of the screen
+    CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
+    CP_Graphics_DrawRect(position.x, position.y, 50, 50);
 }
 ```
 
@@ -1037,7 +1033,7 @@ void update()
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 
 # CP_Settings_Save
-Saves the current settings state and adds it to a stack a save states. Such as transform, fill color, stroke color, and size changes. Can only have 32 save states on the stack at once.
+Saves the current settings state and adds it to a stack a save states. This includes settings such as transform, fill color, stroke color, and size changes. Can only have 32 save states on the stack at once.
 
 ## Function
 ```C
@@ -1054,46 +1050,46 @@ This function does not return anything.
 ```C
 void init()
 {
-  CP_Settings_RectMode(CP_POSITION_CENTER);
+    CP_Settings_RectMode(CP_POSITION_CENTER);
 }
 
 void update()
 {
-  // Clear the background
-	CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    // Clear the background
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-	// Draw a red square in the top left corner
-	CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
-	CP_Settings_Stroke(CP_Color_Create(0, 0, 255, 255));
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.25f, CP_System_GetWindowHeight() * 0.20f, 100.0f, 100.0f);
+    // Draw a red square in the top left corner
+    CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
+    CP_Settings_Stroke(CP_Color_Create(0, 0, 255, 255));
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.25f, CP_System_GetWindowHeight() * 0.20f, 100.0f, 100.0f);
 
-	// Save the settings of the first square
-	CP_Settings_Save();
+    // Save the settings of the first square
+    CP_Settings_Save();
 
-	// Draw a blue square in the top middle
-	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255));
-	CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));
-	CP_Settings_StrokeWeight(5);
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.35f, 100.0f, 100.0f);
+    // Draw a blue square in the top middle
+    CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255));
+    CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));
+    CP_Settings_StrokeWeight(5);
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.35f, 100.0f, 100.0f);
 
-	// Save the settings of the second square
-	CP_Settings_Save();
+    // Save the settings of the second square
+    CP_Settings_Save();
 
-	// Now draw a pink and green square on the right side of the screen
-	CP_Settings_Fill(CP_Color_Create(200, 0, 200, 255));
-	CP_Settings_Stroke(CP_Color_Create(0, 255, 0, 255));
-	CP_Settings_StrokeWeight(10);
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.75f, CP_System_GetWindowHeight() * 0.5f, 100.0f, 100.0f);
+    // Now draw a pink and green square on the right side of the screen
+    CP_Settings_Fill(CP_Color_Create(200, 0, 200, 255));
+    CP_Settings_Stroke(CP_Color_Create(0, 255, 0, 255));
+    CP_Settings_StrokeWeight(10);
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.75f, CP_System_GetWindowHeight() * 0.5f, 100.0f, 100.0f);
 
-	// Restore the blue settings and draw a blue square in the bottom middle
-	CP_Settings_Restore();
+    // Restore the blue settings and draw a blue square in the bottom middle
+    CP_Settings_Restore();
 
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.65f, 100.0f, 100.0f);
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.65f, 100.0f, 100.0f);
 
-	// Restore the red settings and draw a red square in the bottom left
-	CP_Settings_Restore();
+    // Restore the red settings and draw a red square in the bottom left
+    CP_Settings_Restore();
 
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.25f, CP_System_GetWindowHeight() * 0.80f, 100.0f, 100.0f);
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.25f, CP_System_GetWindowHeight() * 0.80f, 100.0f, 100.0f);
 }
 ```
 
@@ -1109,7 +1105,7 @@ void update()
 * [CP_Settings_Restore](Settings/#CP_Settings_Restore)
 
 # CP_Settings_Restore
-Sets the draw settings back to the last time you called CP_Settings_Save(). Removes that save state from the stack. Make sure not to call CP_Settings_Restore() before calling CP_Settings_Save().
+Sets the draw settings back to the last time you called [CP_Settings_Save](#CP_Settings_Save). Removes that save state from the stack. Make sure not to call **CP_Settings_Restore** before calling [CP_Settings_Save](#CP_Settings_Save).
 
 ## Function
 ```C
@@ -1126,46 +1122,46 @@ This function does not return anything.
 ```C
 void init()
 {
-  CP_Settings_RectMode(CP_POSITION_CENTER);
+    CP_Settings_RectMode(CP_POSITION_CENTER);
 }
 
 void update()
 {
-  // Clear the background
-	CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
+    // Clear the background
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-	// Draw a red square in the top left corner
-	CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
-	CP_Settings_Stroke(CP_Color_Create(0, 0, 255, 255));
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.25f, CP_System_GetWindowHeight() * 0.20f, 100.0f, 100.0f);
+    // Draw a red square in the top left corner
+    CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
+    CP_Settings_Stroke(CP_Color_Create(0, 0, 255, 255));
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.25f, CP_System_GetWindowHeight() * 0.20f, 100.0f, 100.0f);
 
-	// Save the settings of the first square
-	CP_Settings_Save();
+    // Save the settings of the first square
+    CP_Settings_Save();
 
-	// Draw a blue square in the top middle
-	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255));
-	CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));
-	CP_Settings_StrokeWeight(5);
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.35f, 100.0f, 100.0f);
+    // Draw a blue square in the top middle
+    CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255));
+    CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));
+    CP_Settings_StrokeWeight(5);
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.35f, 100.0f, 100.0f);
 
-	// Save the settings of the second square
-	CP_Settings_Save();
+    // Save the settings of the second square
+    CP_Settings_Save();
 
-	// Now draw a pink and green square on the right side of the screen
-	CP_Settings_Fill(CP_Color_Create(200, 0, 200, 255));
-	CP_Settings_Stroke(CP_Color_Create(0, 255, 0, 255));
-	CP_Settings_StrokeWeight(10);
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.75f, CP_System_GetWindowHeight() * 0.5f, 100.0f, 100.0f);
+    // Now draw a pink and green square on the right side of the screen
+    CP_Settings_Fill(CP_Color_Create(200, 0, 200, 255));
+    CP_Settings_Stroke(CP_Color_Create(0, 255, 0, 255));
+    CP_Settings_StrokeWeight(10);
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.75f, CP_System_GetWindowHeight() * 0.5f, 100.0f, 100.0f);
 
-	// Restore the blue settings and draw a blue square in the bottom middle
-	CP_Settings_Restore();
+    // Restore the blue settings and draw a blue square in the bottom middle
+    CP_Settings_Restore();
 
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.65f, 100.0f, 100.0f);
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.65f, 100.0f, 100.0f);
 
-	// Restore the red settings and draw a red square in the bottom left
-	CP_Settings_Restore();
+    // Restore the red settings and draw a red square in the bottom left
+    CP_Settings_Restore();
 
-	CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.25f, CP_System_GetWindowHeight() * 0.80f, 100.0f, 100.0f);
+    CP_Graphics_DrawRect(CP_System_GetWindowWidth() * 0.25f, CP_System_GetWindowHeight() * 0.80f, 100.0f, 100.0f);
 }
 ```
 
