@@ -145,11 +145,21 @@ This function does not return anything
 
 ## Example
 ```C
+#include <stdio.h>
+#include <stdlib.h>
+
 void update()
 {
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 255));
 
-    CP_Font_DrawText("Hi Justin!", 100, 100);
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Settings_TextSize(20.0f);
+
+    char buffer[50];
+    sprintf_s(buffer, _countof(buffer), "Frame count: %i", CP_System_GetFrameCount());
+    CP_Font_DrawText(buffer, 30, 30);
+
+    CP_Font_DrawText("Hi Justin!", 100, 200);
 }
 ```
 
