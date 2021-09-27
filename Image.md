@@ -48,7 +48,7 @@ void update()
 
 void shutdown()
 {
-    CP_Image_Free(justinFace);
+    CP_Image_Free(&justinFace);
 }
 ```
 
@@ -96,7 +96,7 @@ void update()
 
 void shutdown()
 {
-    CP_Image_Free(justinFace);
+    CP_Image_Free(&justinFace);
 }
 ```
 
@@ -146,7 +146,7 @@ void update()
 
 void shutdown()
 {
-    CP_Image_Free(justinFace);
+    CP_Image_Free(&justinFace);
 }
 ```
 
@@ -197,7 +197,7 @@ void update()
 
 void shutdown()
 {
-    CP_Image_Free(justinFace);
+    CP_Image_Free(&justinFace);
 }
 ```
 
@@ -251,7 +251,7 @@ void update()
 
 void shutdown()
 {
-    CP_Image_Free(justinFace);
+    CP_Image_Free(&justinFace);
 }
 
 ```
@@ -306,7 +306,7 @@ void update()
 
 void shutdown()
 {
-    CP_Image_Free(justinFace);
+    CP_Image_Free(&justinFace);
 }
 ```
 
@@ -367,7 +367,7 @@ void update()
 
 void shutdown()
 {
-    CP_Image_Free(justinFace);
+    CP_Image_Free(&justinFace);
 }
 ```
 
@@ -426,7 +426,7 @@ void update()
 
 void shutdown()
 {
-    CP_Image_Free(justinFace);
+    CP_Image_Free(&justinFace);
 }
 ```
 
