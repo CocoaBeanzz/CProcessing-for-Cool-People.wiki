@@ -40,8 +40,8 @@ void init()
     CP_Settings_Fill(CP_Color_Create(0, 200, 255, 255));
 
     // Draw a rectangle at the top left of the screen (blue)
-    float rectWidth = CP_System_GetCanvasWidth() * 0.5f;
-    float rectHeight = CP_System_GetCanvasHeight() * 0.5f;
+    float rectWidth = CP_System_GetDisplayWidth() * 0.5f;
+    float rectHeight = CP_System_GetDisplayHeight() * 0.5f;
     CP_Graphics_DrawRect(0, 0, rectWidth, rectHeight);
 }
 ```
@@ -50,8 +50,8 @@ void init()
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 * [CP_Graphics_DrawRect](Graphics/#CP_Graphics_DrawRect)
 * [CP_Settings_Fill](Settings/#CP_Settings_Fill)
-* [CP_System_GetCanvasWidth](System/#CP_System_GetCanvasWidth)
-* [CP_System_GetCanvasHeight](System/#CP_System_GetCanvasHeight)
+* [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
+* [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
 
 
 # CP_Color_CreateHex
@@ -112,8 +112,8 @@ void update()
     CP_Color white = CP_Color_Create(255, 255, 255, 255);
 
     // Get the mouse position relative to the canvas
-    float mx = (float)CP_Input_GetMouseWorldX() / (float)CP_System_GetCanvasWidth();
-    float my = (float)CP_Input_GetMouseWorldY() / (float)CP_System_GetCanvasHeight();
+    float mx = (float)CP_Input_GetMouseWorldX() / (float)CP_System_GetDisplayWidth();
+    float my = (float)CP_Input_GetMouseWorldY() / (float)CP_System_GetDisplayHeight();
 
     // Clamp the values
     mx = CP_Math_ClampFloat(mx, 0.0f, 1.0f);
@@ -135,8 +135,8 @@ void update()
 * [CP_Color_Create](Color/#CP_Color_Create)
 * [CP_Input_GetMouseWorldX](Input/#CP_Input_GetMouseWorldX)
 * [CP_Input_GetMouseWorldY](Input/#CP_Input_GetMouseWorldY)
-* [CP_System_GetCanvasWidth](System/#CP_System_GetCanvasWidth)
-* [CP_System_GetCanvasHeight](System/#CP_System_GetCanvasHeight)
+* [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
+* [CP_System_GetDisplayHeight](System/#CP_System_GetDisplayHeight)
 * [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
@@ -252,7 +252,7 @@ void update()
     CP_ColorHSL end = CP_ColorHSL_Create(359, 100, 50, 255);
 
     // Get the mouse position relative to the canvas
-    float mx = (float)CP_Input_GetMouseWorldX() / (float)CP_System_GetCanvasWidth();
+    float mx = (float)CP_Input_GetMouseWorldX() / (float)CP_System_GetDisplayWidth();
 
     // Clamp the values
     mx = CP_Math_ClampFloat(mx, 0.0f, 1.0f);
@@ -269,7 +269,7 @@ void update()
 * [CP_ColorHSL_Create](Color/#CP_ColorHSL_Create)
 * [CP_Color_FromColorHSL](Color/#CP_Color_FromColorHSL)
 * [CP_Input_GetMouseWorldX](Input/#CP_Input_GetMouseWorldX)
-* [CP_System_GetCanvasWidth](System/#CP_System_GetCanvasWidth)
+* [CP_System_GetDisplayWidth](System/#CP_System_GetDisplayWidth)
 * [CP_Math_ClampFloat](Math/#CP_Math_ClampFloat)
 * [CP_Graphics_ClearBackground](Graphics/#CP_Graphics_ClearBackground)
 
