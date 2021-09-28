@@ -155,7 +155,7 @@ void update()
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
     CP_Settings_TextSize(20.0f);
 
-    char buffer[50];
+    char buffer[50] = { 0 };
     sprintf_s(buffer, _countof(buffer), "Frame count: %i", CP_System_GetFrameCount());
     CP_Font_DrawText(buffer, 30, 30);
 
