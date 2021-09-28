@@ -248,7 +248,7 @@ void CP_Graphics_DrawCircle(float x, float y, float d);
 ### Parameters
 * x (float) - The horizontal position of the circle.
 * y (float) - The vertical position of the circle.
-* r (float) - The uniform radius of the circle by default.
+* d (float) - The diameter of the circle.
 
 ### Return
 This function does not return anything.
