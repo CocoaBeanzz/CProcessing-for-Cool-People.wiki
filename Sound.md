@@ -49,7 +49,7 @@ void Update()
 
 void Shutdown()
 {
-    CP_Sound_Free(mySound);
+    CP_Sound_Free(&mySound);
 }
 ```
 
@@ -90,7 +90,7 @@ void update()
 
 void shutdown()
 {
-     CP_Sound_Free(myMusic);
+     CP_Sound_Free(&myMusic);
 }
 ```
 
@@ -105,7 +105,7 @@ Frees a given [CP_Sound](Types/#CP_Sound) from memory. The [CP_Sound](Types/#CP_
 
 ## Function
 ```C
-void CP_Sound_Free([CP_Sound](Types/#CP_Sound) sound);
+void CP_Sound_Free(CP_Sound* sound);
 ```
 
 ### Parameters
@@ -125,7 +125,7 @@ void init()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
+    CP_Sound_Free(&mySound);
 }
 ```
 
@@ -140,7 +140,7 @@ Plays a given [CP_Sound](Types/#CP_Sound) once in the [CP_SOUND_GROUP_SFX](Types
 
 ## Function
 ```C
-void CP_Sound_Play([CP_Sound](Types/#CP_Sound) sound);
+void CP_Sound_Play(CP_Sound sound);
 ```
 
 ### Parameters
@@ -166,7 +166,7 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
+    CP_Sound_Free(&mySound);
 }
 ```
 
@@ -181,7 +181,7 @@ Plays a given [CP_Sound](Types/#CP_Sound) continuously in the [CP_SOUND_GROUP_MU
 
 ## Function
 ```C
-void CP_Sound_PlayMusic([CP_Sound](Types/#CP_Sound) sound);
+void CP_Sound_PlayMusic(CP_Sound sound);
 ```
 
 ### Parameters
@@ -207,7 +207,7 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(myMusic);
+    CP_Sound_Free(&myMusic);
 }
 ```
 
@@ -255,7 +255,7 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
+    CP_Sound_Free(&mySound);
 }
 
 ```
@@ -309,7 +309,7 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
+    CP_Sound_Free(&mySound);
 }
 ```
 
@@ -364,8 +364,8 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
-    CP_Sound_Free(mySecondSound);
+    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&mySecondSound);
 }
 ```
 
@@ -425,8 +425,8 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
-    CP_Sound_Free(mySecondSound);
+    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&mySecondSound);
 }
 ```
 
@@ -488,8 +488,8 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
-    CP_Sound_Free(mySecondSound);
+    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&mySecondSound);
 }
 ```
 
@@ -542,7 +542,7 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
+    CP_Sound_Free(&mySound);
 }
 ```
 
@@ -594,7 +594,7 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
+    CP_Sound_Free(&mySound);
 }
 ```
 
@@ -650,8 +650,8 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
-    CP_Sound_Free(mySecondSound);
+    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&mySecondSound);
 }
 ```
 
@@ -710,8 +710,8 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
-    CP_Sound_Free(mySecondSound);
+    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&mySecondSound);
 }
 ```
 
@@ -772,8 +772,8 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
-    CP_Sound_Free(mySecondSound);
+    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&mySecondSound);
 }
 ```
 
@@ -833,8 +833,8 @@ void update()
 
 void shutdown()
 {
-    CP_Sound_Free(mySound);
-    CP_Sound_Free(mySecondSound);
+    CP_Sound_Free(&mySound);
+    CP_Sound_Free(&mySecondSound);
 }
 
 ```
