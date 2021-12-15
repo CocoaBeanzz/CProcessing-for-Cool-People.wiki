@@ -16,7 +16,12 @@ This section contains all Sound functions.
 * [CP_Sound_SetGroupVolume](#CP_Sound_SetGroupVolume)
 * [CP_Sound_GetGroupVolume](#CP_Sound_GetGroupVolume)
 * [CP_Sound_SetGroupPitch ](#CP_Sound_SetGroupPitch)
-* [CP_Sound_GetGroupPitch ](#CP_Sound_GetGroupPitch)
+* [CP_Sound_SetGroupDSP   ](#CP_Sound_SetGroupDSP)
+* [CP_Sound_ClearGroupDSP ](#CP_Sound_ClearGroupDSP)
+* [CP_Sound_RemoveGroupDSP](#CP_Sound_RemoveGroupDSP)
+* [CP_Sound_SetDSPParameter](#CP_Sound_SetDSPParameter)
+* [CP_Sound_ResetDSP      ](#CP_Sound_ResetDSP)
+* [CP_Sound_ResetAllDSPs  ](#CP_Sound_ResetAllDSPs)
 
 # CP_Sound_Load
 Load a [CP_Sound](Sound) by inputting the file path of the sound file as a string (const char*).
@@ -860,7 +865,7 @@ void CP_Sound_SetGroupDSP(CP_SOUND_GROUP group, CP_SOUND_DSP dspType);
 * dspType (CP_SOUND_DSP) - The DSP effect type to connect. 
 
 ### Return
-This function does not return anything
+This function does not return anything.
 
 # CP_Sound_ClearGroupDSP
 Removes all CP_SOUND_DSP connections from the given CP_SOUND_GROUP.
@@ -874,7 +879,7 @@ void CP_Sound_ClearGroupDSP(CP_SOUND_GROUP group);
 * group ([CP_SOUND_GROUP](Types/#CP_SOUND_GROUP)) - The sound group to remove DSP connections from. 
 
 ### Return
-This function does not return anything
+This function does not return anything.
 
 # CP_Sound_RemoveGroupDSP
 Removes a specific CP_SOUND_DSP connection from the given CP_SOUND_GROUP.
@@ -889,7 +894,7 @@ void CP_Sound_RemoveGroupDSP(CP_SOUND_GROUP group, CP_SOUND_DSP dsp);
 * dspType (CP_SOUND_DSP) - The DSP effect type to remove. 
 
 ### Return
-This function does not return anything
+This function does not return anything.
 
 # CP_Sound_SetDSPParameter
 Sets the value of a given parameter of the specified CP_SOUND_DSP.
@@ -905,18 +910,32 @@ void CP_Sound_SetDSPParameter(CP_SOUND_DSP dsp, CP_SOUND_DSP_PARAM parameter, fl
 * value (float) - The new parameter value to set.
 
 ### Return
-This function does not return anything
+This function does not return anything.
 
 # CP_Sound_ResetDSP
 Resets given DSP internal state and parameters. 
 
 ## Function
 ```C
-oid CP_Sound_ResetDSP(CP_SOUND_DSP dsp);
+void CP_Sound_ResetDSP(CP_SOUND_DSP dsp);
 ```
 
 ### Parameters
 * dsp (CP_SOUND_DSP) - The DSP effect to reset.
 
 ### Return
-This function does not return anything
+This function does not return anything.
+
+# CP_Sound_ResetAllDSPs
+Resets all DSP internal states and parameters.
+
+## Function
+```C
+void CP_Sound_ResetAllDSPs();
+```
+
+### Parameters
+This function has no parameters.
+
+### Return
+This function does not return anything.
