@@ -846,3 +846,77 @@ void shutdown()
 * [CP_Sound_PlayAdvanced](#CP_Sound_PlayAdvanced)
 * [CP_Sound_SetGroupPitch](#CP_Sound_SetGroupPitch)
 * [CP_Settings_GetDt](Settings/#CP_Settings_GetDt)
+
+# CP_Sound_SetGroupDSP
+Connects input CP_SOUND_DSP to the given CP_SOUND_GROUP.
+
+## Function
+```C
+void CP_Sound_SetGroupDSP(CP_SOUND_GROUP group, CP_SOUND_DSP dspType);
+```
+
+### Parameters
+* group ([CP_SOUND_GROUP](Types/#CP_SOUND_GROUP)) - The sound group to connect the DSP to.
+* dspType (CP_SOUND_DSP) - The DSP effect type to connect. 
+
+### Return
+This function does not return anything
+
+# CP_Sound_ClearGroupDSP
+Removes all CP_SOUND_DSP connections from the given CP_SOUND_GROUP.
+
+## Function
+```C
+void CP_Sound_ClearGroupDSP(CP_SOUND_GROUP group);
+```
+
+### Parameters
+* group ([CP_SOUND_GROUP](Types/#CP_SOUND_GROUP)) - The sound group to remove DSP connections from. 
+
+### Return
+This function does not return anything
+
+# CP_Sound_RemoveGroupDSP
+Removes a specific CP_SOUND_DSP connection from the given CP_SOUND_GROUP.
+
+## Function
+```C
+void CP_Sound_RemoveGroupDSP(CP_SOUND_GROUP group, CP_SOUND_DSP dsp);
+```
+
+### Parameters
+* group ([CP_SOUND_GROUP](Types/#CP_SOUND_GROUP)) - The sound group to remove the DSP connection from.
+* dspType (CP_SOUND_DSP) - The DSP effect type to remove. 
+
+### Return
+This function does not return anything
+
+# CP_Sound_SetDSPParameter
+Sets the value of a given parameter of the specified CP_SOUND_DSP.
+
+## Function
+```C
+void CP_Sound_SetDSPParameter(CP_SOUND_DSP dsp, CP_SOUND_DSP_PARAM parameter, float value);
+```
+
+### Parameters
+* dsp (CP_SOUND_DSP) - The DSP effect to modify.
+* parameter (CP_SOUND_DSP_PARAM) - The parameter to modify.
+* value (float) - The new parameter value to set.
+
+### Return
+This function does not return anything
+
+# CP_Sound_ResetDSP
+Resets given DSP internal state and parameters. 
+
+## Function
+```C
+oid CP_Sound_ResetDSP(CP_SOUND_DSP dsp);
+```
+
+### Parameters
+* dsp (CP_SOUND_DSP) - The DSP effect to reset.
+
+### Return
+This function does not return anything
